@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متاهة المعرفة — ICT الصف الرابع</title>
+<meta name="claude:search" content="A bright, kid-friendly maze quiz game in Arabic with English questions on ICT for Primary 4 first term. Twelve unlockable maze levels with colourful locked gates that open with correct answers. Players pick a boy or girl animal avatar (cat, lion, cheetah, horse, monkey, panda) and compete on a shared leaderboard, solo or three players.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff6e3; --bg2:#fffdf7; --surf:#ffffff; --surf2:#f5efff; --line:#e4d7fa;
+  --tx:#3a2e5c; --mute:#7a6d9c; --amber:#ff9f1c; --amber2:#e07800; --teal:#2ec4b6; --good:#1fae6b; --bad:#ef476f; --blue:#4895ef; --pink:#ff6fb5; --purple:#8e6bd8;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:'Baloo Bhaijaan 2','Cairo',system-ui,sans-serif;line-height:1.55}
+body{min-height:100vh;background:
+  radial-gradient(520px 360px at 92% -4%,rgba(255,111,181,.22),transparent 65%),
+  radial-gradient(560px 380px at 4% 6%,rgba(76,201,240,.22),transparent 65%),
+  radial-gradient(640px 420px at 50% 112%,rgba(155,225,93,.22),transparent 65%),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+.ltr{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:'Baloo Bhaijaan 2','Cairo',sans-serif}
+.mono{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-variant-numeric:tabular-nums}
+</style>
+
+<style>
+#app{max-width:1060px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.brand svg{width:38px;height:38px;flex:none}
+.brand small{display:block;font-weight:600;color:var(--mute);font-size:12.5px;margin-top:-6px}
+.top .tools{display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;color:var(--mute);border-radius:999px;padding:2px 12px;font-size:13.5px;font-weight:600;white-space:nowrap}
+.chip b{color:var(--tx)}
+.chip.ok{border-color:#9be3be;background:#eafbf2;color:#16845a}
+.chip.warn{border-color:#ffd48a;background:#fff6e0;color:#a35f00}
+.ibtn{width:42px;height:42px;border-radius:14px;border:2px solid var(--line);background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 var(--line)}
+.ibtn:hover{border-color:var(--purple)}
+.ibtn svg{width:20px;height:20px}
+.btn{border:2px solid var(--line);background:#fff;padding:9px 20px;border-radius:16px;font-weight:700;font-size:16px;transition:.12s;box-shadow:0 4px 0 var(--line)}
+.btn:hover{border-color:var(--purple);transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn:focus-visible,.opt:focus-visible,.ibtn:focus-visible,.seg button:focus-visible,.abtn:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.btn.primary{background:linear-gradient(180deg,#ffd23f,#ffa51f);border-color:#f08c00;color:#4a2a00;box-shadow:0 4px 0 #d97706}
+.btn.primary:active{box-shadow:0 1px 0 #d97706}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn[disabled]{opacity:.45;pointer-events:none}
+h1,h2,h3{margin:0;line-height:1.25}
+.card{background:#fff;border:2px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 6px 0 rgba(142,107,216,.12),0 18px 40px rgba(142,107,216,.10)}
+.muted{color:var(--mute)}
+
+/* avatars */
+.av{display:inline-grid;place-items:center;flex:none;vertical-align:middle;line-height:0}
+.av svg{width:100%;height:100%;display:block}
+.avring{border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--rc,#e4d7fa)}
+.zoo{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 2px}
+.zoo .av{width:46px;height:46px;animation:bob 2.6s ease-in-out infinite}
+.zoo .av:nth-child(2){animation-delay:.2s}.zoo .av:nth-child(3){animation-delay:.4s}.zoo .av:nth-child(4){animation-delay:.6s}.zoo .av:nth-child(5){animation-delay:.8s}.zoo .av:nth-child(6){animation-delay:1s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.title-block{padding:8px 4px 4px}
+.title-block h1{font-size:clamp(36px,6.4vw,58px);font-weight:800;letter-spacing:-.5px}
+.title-block h1 span{background:linear-gradient(90deg,#ff5d73,#ff9f1c 35%,#2ec4b6 70%,#8e6bd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.title-block p{color:var(--mute);margin:6px 0 0;max-width:46ch;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surf2);border:2px solid var(--line);border-radius:18px;padding:5px;margin:4px 0 12px}
+.seg button{border:0;background:transparent;border-radius:13px;padding:8px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--tx);box-shadow:0 0 0 2px var(--purple),0 3px 0 rgba(142,107,216,.25)}
+.seg small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.pcard{border:2px dashed var(--line);border-radius:20px;padding:10px 12px 12px;margin:10px 0;background:#fffdfb}
+.field{display:grid;gap:3px;margin:0 0 8px}
+.field label{font-size:14px;color:var(--mute);font-weight:600}
+.field input{width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:9px 13px;color:var(--tx);font:inherit;font-size:17px;font-weight:600}
+.field input:focus{outline:3px solid var(--purple);outline-offset:1px;border-color:transparent}
+.plabel{display:flex;align-items:center;gap:8px}
+.gsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.gsel button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:5px;font-weight:700;color:var(--mute)}
+.gsel button.f[aria-pressed="true"]{background:#ffe3ef;border-color:#ff6fb5;color:#c2185b}
+.gsel button.m[aria-pressed="true"]{background:#e0efff;border-color:#4895ef;color:#1d5fb8}
+.animals{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media(max-width:520px){.animals{grid-template-columns:repeat(3,1fr)}}
+.abtn{border:2px solid var(--line);background:#fff;border-radius:16px;padding:6px 2px;display:grid;justify-items:center;gap:0;font-size:13px;font-weight:700;color:var(--mute);transition:.12s}
+.abtn .av{width:52px;height:52px}
+.abtn:hover{border-color:var(--purple);transform:translateY(-2px)}
+.abtn[aria-pressed="true"]{border-color:var(--purple);background:#f1e9ff;color:var(--tx);box-shadow:0 3px 0 rgba(142,107,216,.35)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.challenge{display:flex;gap:12px;align-items:center;border:2px dashed #ffbf69;background:#fff6e0;border-radius:18px;padding:10px 14px;margin:6px 0 12px}
+.challenge .big{font-size:26px;font-weight:800;color:var(--amber2)}
+.lb{width:100%;border-collapse:collapse;font-size:15px}
+.lb th{font-weight:600;color:var(--mute);text-align:start;padding:6px 8px;border-bottom:2px solid var(--line);font-size:13px}
+.lb td{padding:6px 8px;border-bottom:1px solid #f0e8fc}
+.lb tr.me td{background:#f1e9ff}
+.lb .rk{width:44px}
+.rank{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f0e8fc;color:var(--mute);font-weight:800;font-size:14px}
+.rank.r1{background:#ffd23f;color:#6a4500}.rank.r2{background:#d6dce8;color:#445}.rank.r3{background:#f2b58a;color:#5a2e10}
+.nm{display:flex;align-items:center;gap:8px;font-weight:700}
+.nm .av{width:34px;height:34px}
+.lb .num{font-weight:800;text-align:end}
+.note{font-size:13.5px;color:var(--mute);margin-top:8px}
+
+/* map */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pl{display:flex;gap:8px;flex-wrap:wrap}
+.unit{margin:18px 0 8px}
+.unit h3{font-size:16px;color:var(--mute);font-weight:700;display:flex;align-items:center;gap:10px}
+.unit h3::after{content:"";flex:1;height:3px;border-radius:3px;background:var(--line)}
+
+/* play */
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hud .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hearts{display:flex;gap:3px}
+.hearts svg{width:24px;height:24px}
+.stage{display:grid;grid-template-columns:1fr;gap:12px;justify-items:center}
+.cwrap{position:relative;width:100%;display:grid;place-items:center}
+canvas#cv{border:4px solid #e4d7fa;border-radius:20px;background:#fff8ea;max-width:100%;touch-action:none;box-shadow:0 8px 0 rgba(142,107,216,.18),0 22px 50px rgba(142,107,216,.18)}
+.dpad{display:none;grid-template-columns:repeat(3,62px);grid-template-rows:repeat(2,62px);gap:7px;direction:ltr}
+.dpad button{border-radius:18px;border:2px solid #cbb8ee;background:#fff;font-size:24px;color:var(--purple);display:grid;place-items:center;touch-action:manipulation;user-select:none;box-shadow:0 4px 0 #cbb8ee}
+.dpad button:active{background:#ffd23f;border-color:#f08c00;box-shadow:0 1px 0 #f08c00;transform:translateY(3px)}
+.dpad .u{grid-column:2;grid-row:1}.dpad .l{grid-column:1;grid-row:2}.dpad .d{grid-column:2;grid-row:2}.dpad .r{grid-column:3;grid-row:2}
+@media (pointer:coarse),(max-width:760px){.dpad{display:grid}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);justify-content:center}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.lg{width:14px;height:14px;border-radius:4px;display:inline-block}
+.ghost{font-size:14px}
+.ghost.ahead{border-color:#9be3be;background:#eafbf2;color:#16845a}
+.ghost.behind{border-color:#ffb3c4;background:#fff0f4;color:#c2305a}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(88,58,150,.38);backdrop-filter:blur(4px);display:grid;place-items:center;padding:14px;z-index:50}
+.sheet{width:min(720px,100%);max-height:94vh;overflow:auto;background:#fff;border:3px solid var(--line);border-top:10px solid var(--gc,#e4d7fa);border-radius:26px;padding:16px 18px 16px;box-shadow:0 30px 80px rgba(70,40,130,.35);animation:pop .2s ease-out}
+@keyframes pop{from{transform:translateY(12px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;font-size:14px;color:var(--mute)}
+.qtag{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.gdot{width:16px;height:16px;border-radius:5px;background:var(--gc,#ccc);display:inline-block;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--gc,#ccc)}
+.timer{height:10px;border-radius:99px;background:#f0e8fc;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2ec4b6,#ffd23f,#ff6fb5);transform-origin:right center}
+.qtext{font-size:clamp(19px,2.7vw,25px);font-weight:700;margin:16px 0 14px;line-height:1.5}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;text-align:start;border:2px solid var(--line);background:#fff;border-radius:16px;padding:9px 12px;font-size:18px;font-weight:600;transition:.12s;box-shadow:0 3px 0 var(--line)}
+.opt:hover:not([disabled]){border-color:var(--purple);background:#faf6ff;transform:translateY(-1px)}
+.opt .k{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:15px}
+.opts .opt:nth-child(1) .k{background:#ffe0e8;color:#c2185b}
+.opts .opt:nth-child(2) .k{background:#dcefff;color:#1d5fb8}
+.opts .opt:nth-child(3) .k{background:#dcf8e8;color:#16845a}
+.opts .opt:nth-child(4) .k{background:#ece0ff;color:#6b3fc2}
+.opt.good{border-color:var(--good);background:#e6faf0;box-shadow:0 3px 0 #9be3be}
+.opt.bad{border-color:var(--bad);background:#ffeef2;box-shadow:0 3px 0 #ffb3c4}
+.opt.gone{opacity:.25;pointer-events:none;text-decoration:line-through}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf .opt{grid-template-columns:1fr;justify-items:center;text-align:center;padding:16px 10px;font-size:21px;font-weight:800}
+.tf .opt:nth-child(1){border-color:#9be3be;background:#f1fcf6;box-shadow:0 3px 0 #9be3be}
+.tf .opt:nth-child(2){border-color:#ffb3c4;background:#fff5f8;box-shadow:0 3px 0 #ffb3c4}
+.tf .opt small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.fb{min-height:28px;margin-top:12px;font-weight:800;font-size:18px}
+.fb.g{color:var(--good)}.fb.b{color:var(--bad)}
+.qfoot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px}
+
+/* result */
+.res{display:grid;gap:14px;max-width:720px;margin:10px auto 0}
+.bigstars{font-size:50px;letter-spacing:8px;color:#ffb703;text-align:center;text-shadow:0 3px 0 #f08c00}
+.bigstars i{font-style:normal;color:#e6dcf7;text-shadow:none}
+.rows{display:grid;gap:6px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-radius:14px;background:#faf6ff}
+.rows .tot{background:#fff1c9;font-weight:800;font-size:19px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.crown{color:#ffb703}
+.stars{letter-spacing:2px;color:#ffb703}
+.pass-big{font-size:30px;font-weight:800;text-align:center;margin:8px 0}
+.toast{position:fixed;inset-inline:0;bottom:18px;display:grid;place-items:center;z-index:80;pointer-events:none}
+.toast span{background:#3a2e5c;color:#fff;padding:9px 18px;border-radius:16px;font-weight:700;box-shadow:0 10px 30px rgba(58,46,92,.35)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#fff1c9" stroke="#ff9f1c" stroke-width="2"/><path d="M7 7h12v6H13v6h12M7 13v12h6" stroke="#8e6bd8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="25" r="2.6" fill="#ff5d73"/></svg>
+      <div>متاهة المعرفة<small class="ltr">ICT · Primary 4 · First Term</small></div>
+    </div>
+    <div class="tools">
+      <span id="board-badge" class="chip warn hidden"></span>
+      <button class="ibtn" id="btn-sound" aria-label="الصوت" title="الصوت"></button>
+    </div>
+  </header>
+
+  <main>
+  <!-- HOME -->
+  <section id="s-home" class="screen">
+    <div class="hero">
+      <div>
+        <div class="title-block">
+          <h1>متاهة <span>المعرفة</span></h1>
+          <p>اثنا عشر مرحلة، كل مرحلة درس. كل بوابة ملونة في طريقك تنفتح بإجابة صحيحة. اعبر المتاهة، اجمع الجواهر، وافتح المرحلة التالية!</p>
+          <div class="zoo" id="zoo" aria-hidden="true"></div>
+          <div class="facts">
+            <span class="chip"><b>12</b> مرحلة</span>
+            <span class="chip"><b id="f-count">0</b> سؤال من الكتاب</span>
+            <span class="chip">فردي أو ثلاثي</span>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="seg" role="group" aria-label="نمط اللعب">
+            <button id="m-solo" aria-pressed="true">فردي<small>تحدَّ آخر لاعب</small></button>
+            <button id="m-trio" aria-pressed="false">ثلاثي<small>٣ لاعبين بالتناوب على جهاز واحد</small></button>
+          </div>
+          <div id="challenge" class="challenge hidden"></div>
+          <div id="names"></div>
+          <div class="acts" style="justify-content:flex-start;margin-top:12px">
+            <button class="btn primary" id="btn-start" style="font-size:19px;padding:10px 28px">يلا نبدأ!</button>
+          </div>
+          <p class="note" id="home-note"></p>
+        </div>
+      </div>
+      <aside class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <h2 style="font-size:18px">لوحة الشرف</h2>
+          <span class="chip" id="lb-src">—</span>
+        </div>
+        <table class="lb" id="lb"><thead><tr><th>#</th><th>اللاعب</th><th>المراحل</th><th style="text-align:end">النقاط</th></tr></thead><tbody></tbody></table>
+        <p class="note" id="lb-empty">لسه مفيش نتائج. كن أول واحد يكتب اسمه هنا!</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="s-map" class="screen hidden">
+    <div class="bar">
+      <div class="pl" id="map-players"></div>
+      <div class="acts"><button class="btn ghost" id="map-home">القائمة الرئيسية</button></div>
+    </div>
+    <div id="map-units"></div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="s-play" class="screen hidden">
+    <div class="hud">
+      <div class="grp">
+        <span class="chip" id="h-level"></span>
+        <span class="chip" id="h-player"></span>
+      </div>
+      <div class="grp">
+        <span class="chip">البوابات <b id="h-gates" class="mono">0/0</b></span>
+        <span class="chip">النقاط <b id="h-score" class="mono">0</b></span>
+        <span class="hearts" id="h-hearts" aria-label="المحاولات"></span>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="grp"><span class="chip ghost hidden" id="h-ghost"></span></div>
+      <div class="grp">
+        <button class="btn ghost" id="btn-quit" style="padding:6px 12px">خروج</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="cwrap"><canvas id="cv" aria-label="المتاهة"></canvas></div>
+      <div class="dpad" aria-label="أزرار الحركة">
+        <button class="u" data-d="u" aria-label="أعلى">▲</button>
+        <button class="l" data-d="l" aria-label="يسار">◀</button>
+        <button class="d" data-d="d" aria-label="أسفل">▼</button>
+        <button class="r" data-d="r" aria-label="يمين">▶</button>
+      </div>
+      <div class="legend">
+        <span><i class="lg" style="background:linear-gradient(90deg,#ff5d73,#ffd23f,#7bd389,#4cc9f0,#c77dff)"></i> بوابات ملونة مغلقة</span>
+        <span><i class="lg" style="background:#4cc9f0;transform:rotate(45deg)"></i> جوهرة +25</span>
+        <span><i class="lg" style="background:#ffb703;border-radius:50%"></i> النجمة = المخرج</span>
+        <span class="muted">الأسهم أو WASD أو اسحب بإصبعك</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="s-result" class="screen hidden"><div class="res card" id="res-box"></div></section>
+  </main>
+</div>
+
+<div id="m-q" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="q-text">
+  <div class="sheet" id="q-sheet">
+    <div class="qhead">
+      <span class="qtag"><i class="gdot" id="q-gdot"></i><span class="chip"><b id="q-gate" class="mono">1/10</b> بوابة</span><span id="q-lesson" class="ltr" style="font-size:12.5px"></span></span>
+      <span class="chip">الوقت <b id="q-sec" class="mono">35</b></span>
+    </div>
+    <div class="timer"><i id="q-bar"></i></div>
+    <div id="q-text" class="qtext ltr"></div>
+    <div id="q-opts"></div>
+    <div id="q-fb" class="fb" aria-live="polite"></div>
+    <div class="qfoot">
+      <button class="btn ghost" id="q-hint">تلميح: حذف إجابتين (30- نقطة)</button>
+      <button class="btn primary hidden" id="q-next">متابعة</button>
+    </div>
+  </div>
+</div>
+
+<div id="m-msg" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="sheet" style="max-width:480px;text-align:center">
+    <div id="msg-title" class="pass-big"></div>
+    <p id="msg-body" class="muted" style="margin:0 0 14px"></p>
+    <div class="acts" id="msg-acts"></div>
+  </div>
+</div>
+<div class="toast"><span id="toast" class="hidden"></span></div>
+<script>
+"use strict";
+/* ============ بيانات اللعبة ============ */
+const BANK = [{"id": "u1l1", "title": "Tools of Scientific Exploration", "q": [{"t": "mcq", "q": "Exploration tools detect ____ underground.", "o": ["metals", "treasures", "remains", "all of them"], "a": 3}, {"t": "mcq", "q": "____ is a 3D ground scanner used to detect metals.", "o": ["GPS", "Drones", "Rover C4", "A satellite"], "a": 2}, {"t": "mcq", "q": "____ is used to find the locations of objects above the ground.", "o": ["GPS", "A magnetometer", "GPR", "All of them"], "a": 0}, {"t": "mcq", "q": "____ is a device that relies on satellites to detect locations of things.", "o": ["A magnetometer", "Ground Penetrating Radar (GPR)", "A drone", "Global Positioning System (GPS)"], "a": 3}, {"t": "mcq", "q": "To locate the places that I am interested in visiting, I use ____.", "o": ["passwords", "GPS", "digital blogs", "browsers"], "a": 1}, {"t": "mcq", "q": "____ can discover objects buried underground.", "o": ["GPS", "GPR", "GPA", "Satellites"], "a": 1}, {"t": "mcq", "q": "Rover C4 can identify both location and ____.", "o": ["time", "depth", "weather", "color"], "a": 1}, {"t": "mcq", "q": "The Global Positioning System (GPS) relies on ____ to locate places and sites.", "o": ["radars", "satellite", "drones", "data theft"], "a": 1}, {"t": "mcq", "q": "Archaeologists depend on ____ to search for metals underground.", "o": ["drones", "satellites", "magnetometers", "GPS"], "a": 2}, {"t": "mcq", "q": "The Rover C4 is a/an ____ scanner.", "o": ["2D", "3D", "audio", "visual"], "a": 1}, {"t": "mcq", "q": "____ is a device used to detect metal coins buried underground.", "o": ["A satellite", "GPS", "A drone", "A magnetometer"], "a": 3}, {"t": "mcq", "q": "A magnetometer depends on ____ to detect things buried underground.", "o": ["radars", "satellites", "drones", "measuring the magnetic field"], "a": 3}, {"t": "mcq", "q": "The ____ measures the magnetic field.", "o": ["drone", "magnetometer", "satellite", "GPS"], "a": 1}, {"t": "mcq", "q": "You take photos by using ____.", "o": ["magnetometer", "GPS", "ground penetrating radar", "drone"], "a": 3}, {"t": "mcq", "q": "GPS depends on ____ to determine the places and locations.", "o": ["satellite", "magnetometer", "rover C4", "GPR"], "a": 0}, {"t": "mcq", "q": "____ is used to take photos above the ground.", "o": ["Magnetometer", "Satellites", "GPR", "ICT"], "a": 1}, {"t": "tf", "q": "The Rover C4 device is used to create 2D images of scanned areas.", "a": false}, {"t": "tf", "q": "GPS is used mainly to measure the magnetic field.", "a": false}, {"t": "tf", "q": "Satellites are used underground.", "a": false}, {"t": "tf", "q": "The magnetometer is used to find the location of something using satellites.", "a": false}, {"t": "tf", "q": "Tourists can use GPS to determine locations while traveling.", "a": true}, {"t": "tf", "q": "The Ground Penetrating Radar is used to detect underground objects.", "a": true}, {"t": "tf", "q": "GPS uses the radar to find objects buried underground.", "a": false}, {"t": "tf", "q": "The taxi driver relies on the GPS device.", "a": true}, {"t": "tf", "q": "The Global Positioning System (GPS) is used to locate things underground.", "a": false}, {"t": "tf", "q": "GPR is a device that uses satellites to locate buried objects.", "a": false}, {"t": "tf", "q": "A magnetometer is used to determine places via satellites.", "a": false}, {"t": "tf", "q": "The Ground Penetrating Radar is used to discover objects buried underground.", "a": true}, {"t": "tf", "q": "GPR is a device that uses the radar to find any object buried underground.", "a": true}, {"t": "tf", "q": "A magnetometer is used to measure a magnetic field underground.", "a": true}, {"t": "tf", "q": "Archaeologists use a Ground Penetrating Radar to find objects above the ground.", "a": false}, {"t": "tf", "q": "The Global Positioning System (GPS) relies on satellites to determine places and locations.", "a": true}, {"t": "tf", "q": "Magnetometers can find metal underground.", "a": true}, {"t": "tf", "q": "The radar device is used to discover coins under the ground.", "a": true}, {"t": "tf", "q": "The Rover C4 device is used to determine places via satellite.", "a": false}, {"t": "mcq", "q": "A magnetometer ...", "o": ["enables us to discover minerals underground.", "helps to find the location of the places you want to visit.", "is a 3D ground scanner that creates 3D images of the scanned area.", "uses satellites to take photos above the ground."], "a": 0, "shuffle": true}, {"t": "mcq", "q": "GPS ...", "o": ["helps to find the location of the places you want to visit.", "enables us to discover minerals underground.", "enables us to discover objects buried underground.", "is a 3D ground scanner that creates 3D images of the scanned area."], "a": 0, "shuffle": true}, {"t": "mcq", "q": "GPR ...", "o": ["enables us to discover objects buried underground.", "enables us to discover minerals underground.", "helps to find the location of the places you want to visit.", "is a 3D ground scanner that creates 3D images of the scanned area."], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Rover C4 ...", "o": ["is a 3D ground scanner that creates 3D images of the scanned area.", "enables us to discover minerals underground.", "helps to find the location of the places you want to visit.", "enables us to discover objects buried underground."], "a": 0, "shuffle": true}, {"t": "mcq", "q": "The ____ is used to find the location of something using satellites.", "o": ["GPS", "Rover C4", "GPR", "coins"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "The ____ is a 3D ground scanner that searches for treasures and metals underground.", "o": ["Rover C4", "GPS", "satellite", "coins"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "A magnetometer can find ____ underground.", "o": ["coins", "GPS", "satellite", "Rover C4"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "The ____ can discover any objects buried underground.", "o": ["GPR", "GPS", "satellite", "coins"], "a": 0, "shuffle": true}]}, {"id": "u1l2", "title": "Computer Devices and Their Components", "q": [{"t": "mcq", "q": "The computer is an electronic device that is used for ____.", "o": ["browsing the Internet", "writing documents", "creating videos", "all of them"], "a": 3}, {"t": "mcq", "q": "The types of computers include ____.", "o": ["personal computers", "tablets", "laptops", "all of them"], "a": 3}, {"t": "mcq", "q": "A keyboard is used to insert ____ to a computer.", "o": ["images", "letters and numbers", "sounds", "videos"], "a": 1}, {"t": "mcq", "q": "One of the attached devices that is used during video calls is the ____.", "o": ["printer", "scanner", "camera", "none of them"], "a": 2}, {"t": "mcq", "q": "____ is/are device(s) that are used to enter data into a computer.", "o": ["Input devices", "Output devices", "The CPU", "A screen"], "a": 0}, {"t": "mcq", "q": "The component responsible for entering the data into a computer is the ____.", "o": ["keyboard", "CPU", "printer", "none of them"], "a": 0}, {"t": "mcq", "q": "____ terminal is a way to read text for blind people by touch.", "o": ["An earpiece", "A screen", "Braille", "A microphone"], "a": 2}, {"t": "mcq", "q": "____ is/are used to input text for the computer.", "o": ["Speakers", "A microphone", "A keyboard", "A printer"], "a": 2}, {"t": "mcq", "q": "The ____ is/are used to output sounds from the computer.", "o": ["speakers", "microphone", "keyboard", "printer"], "a": 0}, {"t": "mcq", "q": "____ is/are device(s) that output information from a computer.", "o": ["Input devices", "Output devices", "The CPU", "The keyboard"], "a": 1}, {"t": "mcq", "q": "A ____ is used to print the text and images on paper.", "o": ["screen", "printer", "scanner", "speaker"], "a": 1}, {"t": "mcq", "q": "All the following are input devices of the computer components, except ____.", "o": ["screen", "microphone", "keyboard", "mouse"], "a": 0}, {"t": "mcq", "q": "____ is a device that allows non-speakers to speak.", "o": ["A speech synthesizer", "A keyboard", "A speaker", "None of them"], "a": 0}, {"t": "mcq", "q": "Information is considered the processing product of ____.", "o": ["data", "digital blogs", "emails", "hardware"], "a": 0}, {"t": "mcq", "q": "The ____ allows blind people to use the computer.", "o": ["speech synthesizer", "printer", "keyboard", "Braille terminal"], "a": 3}, {"t": "mcq", "q": "The speech synthesizer is a type of ____.", "o": ["input device", "output device", "printing device", "software"], "a": 1}, {"t": "mcq", "q": "The ____ enables you to enter sounds into the computer.", "o": ["screen", "speaker", "microphone", "mouse"], "a": 2}, {"t": "mcq", "q": "To hear others through the Internet, you should have a ____.", "o": ["microphone", "speaker", "camera", "printer"], "a": 1}, {"t": "mcq", "q": "The most important element of the computer system is the ____.", "o": ["mouse", "user", "CPU", "screen"], "a": 1}, {"t": "mcq", "q": "____ is from input units.", "o": ["Microphone", "Speech synthesizer", "Screen", "Printer"], "a": 0}, {"t": "mcq", "q": "The ____ is used to enter text and images from paper to computer.", "o": ["scanner", "microphone", "mouse", "printer"], "a": 0}, {"t": "tf", "q": "The computer is an electronic device for storing and processing data.", "a": true}, {"t": "tf", "q": "Input devices in computers work on processing data.", "a": false}, {"t": "tf", "q": "Computers are used to create presentations.", "a": true}, {"t": "tf", "q": "Personal computer and laptop are from ICT tools.", "a": true}, {"t": "tf", "q": "The keyboard is used to enter letters and numbers to the computer.", "a": true}, {"t": "tf", "q": "Non-verbal people use speech synthesizers to communicate using the computer.", "a": true}, {"t": "tf", "q": "A computer first outputs data, then processes it.", "a": false}, {"t": "tf", "q": "Printers and speakers are examples of output devices.", "a": true}, {"t": "tf", "q": "We use microphones in chat programs to input the sound.", "a": true}, {"t": "tf", "q": "Information is the final result we get after processing the data.", "a": true}, {"t": "tf", "q": "All computer devices have the same shape.", "a": false}, {"t": "tf", "q": "The most important element of the computer system is you.", "a": true}, {"t": "tf", "q": "The speech synthesizer is the component responsible for outputting visual information.", "a": false}, {"t": "tf", "q": "Keyboard is used to enter text and images from paper into the computer.", "a": false}, {"t": "tf", "q": "Scanner is used to print images from the computer onto paper.", "a": false}, {"t": "tf", "q": "Braille terminal helps blind people to use the computer.", "a": true}, {"t": "tf", "q": "Braille terminal transforms letters into prominent symbols that can be read by touching.", "a": true}, {"t": "tf", "q": "The speech synthesizer allows blind people to use the computer.", "a": false}, {"t": "mcq", "q": "____ is a device that allows blind people to use the computer.", "o": ["Braille terminal", "screen", "Speakers", "microphone"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "____ is from input devices.", "o": ["microphone", "screen", "Speakers", "Braille terminal"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "A ____ enables you to write letters and numbers.", "o": ["keyboard", "screen", "Speakers", "microphone"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "The ____ is used to display data, images, and videos.", "o": ["screen", "keyboard", "Speakers", "microphone"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "____ are used to output audio data.", "o": ["Speakers", "keyboard", "screen", "microphone"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Cross out the odd word: Keyboard - Printer - Camera - Mouse", "o": ["Printer", "Keyboard", "Camera", "Mouse"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Cross out the odd word: Printer - Speaker - Microphone - Screen", "o": ["Microphone", "Printer", "Speaker", "Screen"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Cross out the odd word: Speech synthesizer - Braille terminal - Keyboard", "o": ["Keyboard", "Speech synthesizer", "Braille terminal", "None of them"], "a": 0, "shuffle": true}]}, {"id": "u1l3", "title": "Operating Systems", "q": [{"t": "mcq", "q": "____ is considered one of the necessary software to run the computer.", "o": ["Google Chrome", "An operating system", "Microsoft Word", "MS PowerPoint"], "a": 1}, {"t": "mcq", "q": "____ program is considered an operating system software.", "o": ["Google", "CPU", "Windows", "Word"], "a": 2}, {"t": "mcq", "q": "The central processing unit (CPU) is used to process ____.", "o": ["keyboard", "data", "screen", "mouse"], "a": 1}, {"t": "mcq", "q": "____ is considered one of the hardware components of a computer.", "o": ["PowerPoint", "A browser", "The CPU", "Windows"], "a": 2}, {"t": "mcq", "q": "Windows is a type of ____.", "o": ["hardware", "operating system", "data", "none of them"], "a": 1}, {"t": "mcq", "q": "____ program is used to write and format text and insert images.", "o": ["Google Chrome", "MS Word", "Windows", "MS PowerPoint"], "a": 1}, {"t": "mcq", "q": "____ receives data from the operating system.", "o": ["A keyboard", "The CPU", "A screen", "MS Word"], "a": 1}, {"t": "mcq", "q": "The program that is used to write school reports is ____.", "o": ["screen magnification", "Word", "speech synthesizer", "Excel"], "a": 1}, {"t": "mcq", "q": "____ is considered one of the components responsible for controlling and processing data.", "o": ["A keyboard", "The CPU", "The operating system", "MS Word"], "a": 1}, {"t": "mcq", "q": "The operating system sends input data to the ____ to process it.", "o": ["keyboard", "CPU", "printer", "speaker"], "a": 1}, {"t": "tf", "q": "The CPU is a type of software responsible for controlling and processing data.", "a": false}, {"t": "tf", "q": "Microsoft Word is an example of an operating system.", "a": false}, {"t": "tf", "q": "Windows is one of the most famous computer operating systems.", "a": true}, {"t": "tf", "q": "Microsoft Word is a type of software.", "a": true}, {"t": "tf", "q": "The operating system is considered software, while the CPU is considered a hardware component.", "a": true}, {"t": "tf", "q": "The operating system is not necessary to deal with the computer.", "a": false}, {"t": "tf", "q": "An operating system helps to open and run programs.", "a": true}, {"t": "tf", "q": "Saving your work regularly is not important because the OS keeps everything safe.", "a": false}, {"t": "tf", "q": "The hardware refers to the programs that run on a computer.", "a": false}, {"t": "tf", "q": "The CPU sends information to the operating system to be displayed on the screen.", "a": true}, {"t": "tf", "q": "When you work on a computer, you should save your work regularly.", "a": true}, {"t": "tf", "q": "The data entry process is the last stage of accessing information.", "a": false}, {"t": "tf", "q": "Information is the final result we get after processing the data.", "a": true}, {"t": "tf", "q": "The screen helps in processing data.", "a": false}, {"t": "tf", "q": "The operating system sends data to the CPU.", "a": true}, {"t": "mcq", "q": "____ is considered one of the operating systems software.", "o": ["Windows", "data", "Word", "CPU"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "The Central Processing Unit (CPU) processes ____.", "o": ["data", "Windows", "Word", "Information"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "____ is used to write and format texts.", "o": ["Word", "Windows", "data", "CPU"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "The ____ is a type of hardware.", "o": ["CPU", "Windows", "Word", "operating system"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Data goes from the Input Device to the ____.", "o": ["CPU", "Output Device", "Information", "Windows"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Information goes from the CPU to the ____.", "o": ["Output Device", "Input Device", "Data", "Windows"], "a": 0, "shuffle": true}]}, {"id": "u1l4", "title": "Assistive Technology", "q": [{"t": "mcq", "q": "____ helps people of determination in their daily life.", "o": ["A keyboard", "A screen", "Assistive technology", "A mouse"], "a": 2}, {"t": "mcq", "q": "____ help(s) visually impaired people interact with the computer screen and enlarge (zoom) it.", "o": ["Hearing aids", "Screen enlargement (zoom) software", "Sport tools", "Communication tools"], "a": 1}, {"t": "mcq", "q": "People who have trouble hearing can use ____.", "o": ["hearing aids", "screen zoom", "sporting tools", "none of them"], "a": 0}, {"t": "mcq", "q": "The assistive technology is a type of technology that helps people with ____.", "o": ["mental problems", "physical injuries", "disabilities", "both a and b"], "a": 2}, {"t": "mcq", "q": "____ is/are software that is used to assist the visually impaired.", "o": ["Earphones", "Screen enlargement", "Alternative communication software", "Running blades"], "a": 1}, {"t": "mcq", "q": "____ help(s) people with trouble hearing.", "o": ["Hearing aids", "A keyboard", "A printer", "Screen enlargement (zoom) software"], "a": 0}, {"t": "mcq", "q": "The ____ software helps people with poor vision.", "o": ["keyboard", "mouse", "screen magnification", "sporting tools"], "a": 2}, {"t": "mcq", "q": "Alternative communication software helps people with ____ disabilities.", "o": ["speech", "movement", "seeing", "vision"], "a": 0}, {"t": "mcq", "q": "____ enlarge(s) everything on the computer screen from words to images.", "o": ["Screen magnification", "Hearing aids", "Sporting tools", "Alternate communication"], "a": 0}, {"t": "mcq", "q": "____ allow climbers with limb differences to climb mountains.", "o": ["Running blades", "Paraclimbing tools", "Hearing aids", "Both a and b"], "a": 1}, {"t": "mcq", "q": "____ help(s) people with speech and language disabilities communicate with others.", "o": ["Screen magnification software", "Hearing aids", "Alternative communication software", "None of them"], "a": 2}, {"t": "mcq", "q": "The screen magnification software enables ____.", "o": ["showing information", "hearing information", "printing information", "all of them"], "a": 0}, {"t": "tf", "q": "Assistive technology allows people of determination to do their tasks.", "a": true}, {"t": "tf", "q": "Assistive technology enables people of determination to explore places around the world.", "a": true}, {"t": "tf", "q": "Some programs can change text to speech and vice versa.", "a": true}, {"t": "tf", "q": "The magnification software is an assistive technology.", "a": true}, {"t": "tf", "q": "Modern hearing aids can be connected to mobile devices.", "a": true}, {"t": "tf", "q": "The screen enlargement (magnification) software allows people with trouble hearing to interact with the computer.", "a": false}, {"t": "tf", "q": "The alternative communication software helps people with poor vision.", "a": false}, {"t": "tf", "q": "The screen magnification software helps people with visual difficulties.", "a": true}, {"t": "tf", "q": "Assistive technology enables people of determination to do their work.", "a": true}, {"t": "tf", "q": "Hearing aids help people with poor vision (visually impaired).", "a": false}, {"t": "tf", "q": "Hearing aids are devices that help people who have speech problems.", "a": false}, {"t": "tf", "q": "Alternative communication software helps people with disabilities communicate verbally and linguistically.", "a": true}, {"t": "tf", "q": "Screen magnification software enlarges everything and helps people who have trouble hearing.", "a": false}, {"t": "mcq", "q": "People with hearing disabilities can use ...", "o": ["Medical hearing aids", "Screen magnification software", "Paraclimbing tools", "Alternative communication software"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "A visually impaired person can use ...", "o": ["Screen magnification software", "Medical hearing aids", "Paraclimbing tools", "Alternative communication software"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "A person with a language disability can use ...", "o": ["Alternative communication software", "Screen magnification software", "Medical hearing aids", "Paraclimbing tools"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "A person with a limb difference can use ...", "o": ["Paraclimbing tools", "Screen magnification software", "Medical hearing aids", "Alternative communication software"], "a": 0, "shuffle": true}]}, {"id": "u1l5", "title": "Common Technological Problems and Their Solutions", "q": [{"t": "mcq", "q": "____ is a program used to create presentations.", "o": ["MS Word", "MS Excel", "MS Paint", "MS PowerPoint"], "a": 3}, {"t": "mcq", "q": "Most technological problems can be solved by ____.", "o": ["pressing the Del + Alt + Ctrl buttons", "checking the connection", "restarting the device", "replacing the keyboard"], "a": 2}, {"t": "mcq", "q": "One of the suggested solutions for the problem of not being able to write using a keyboard is ____.", "o": ["making sure the printer is connected", "connecting headphone", "changing the mouse", "making sure the keyboard cable is connected"], "a": 3}, {"t": "mcq", "q": "When an application won't open, you should ____.", "o": ["remove the mouse", "replace the keyboard", "check the cables", "restart the computer"], "a": 3}, {"t": "mcq", "q": "You can use ____ to write school reports and homework.", "o": ["MS PowerPoint", "MS Word", "MS Excel", "a browser"], "a": 1}, {"t": "mcq", "q": "Press and hold the \"Ctrl + Alt + Del\" buttons when ____.", "o": ["you can't find a file", "the screen freezes", "an app can't open", "none of them"], "a": 1}, {"t": "mcq", "q": "If an app can't be opened, all the following are possible solutions, except ____.", "o": ["updating the app", "reinstalling the application", "restarting the computer", "checking the Search Box"], "a": 3}, {"t": "mcq", "q": "You can look for a Microsoft Word file inside the ____ folder.", "o": ["Documents", "Pictures", "Games", "Music"], "a": 0}, {"t": "mcq", "q": "If you can't find a picture, search in the ____ folder.", "o": ["Documents", "Pictures", "Videos", "Downloads"], "a": 1}, {"t": "mcq", "q": "You can solve the problem when the screen stops displaying information (screen freezes) by pressing ____ together.", "o": ["Ctrl + Alt + Del", "Alt + Shift", "Alt + F8", "F10 + Del"], "a": 0}, {"t": "mcq", "q": "If you want to find a file in your PC, you should ____.", "o": ["restart the device", "press on Del + Alt + Tab", "use the Search Box", "data theft"], "a": 2}, {"t": "mcq", "q": "One of the possible solutions to fix the problem of an application that doesn't open is ____.", "o": ["updating the application", "using the Search Box", "replacing the keyboard", "replacing the mouse"], "a": 0}, {"t": "mcq", "q": "If you downloaded a file from the Internet to your PC, you can find it in the ____ folder.", "o": ["Downloads", "Pictures", "Documents", "Music"], "a": 0}, {"t": "mcq", "q": "It is preferable to ____ after repairing or reinstalling the mouse to the device.", "o": ["connect the power charger to the device", "check electrical connections", "restart the device", "data theft"], "a": 2}, {"t": "mcq", "q": "When you are unable to solve a problem on your computer, you must ____.", "o": ["delete some files", "leave your computer for a while", "ask your teacher or a family member for help", "none of them"], "a": 2}, {"t": "mcq", "q": "The program ____ is used to write texts, format them, and insert images.", "o": ["Google Chrome", "Word program", "Windows", "none of them"], "a": 1}, {"t": "mcq", "q": "Which of the following programs is considered the best to express data in a chart?", "o": ["PowerPoint", "Paint", "Word", "Excel"], "a": 3}, {"t": "mcq", "q": "Uninstall and reinstall the app when the ____.", "o": ["app doesn't open", "mouse doesn't work", "screen freezes", "all of them"], "a": 0}, {"t": "tf", "q": "Updating programs is one suggested solution when an application cannot open.", "a": true}, {"t": "tf", "q": "If you can't find a file, you should restart your computer.", "a": false}, {"t": "tf", "q": "If the screen freezes, press and hold \"Ctrl, Alt, and Home\".", "a": false}, {"t": "tf", "q": "Using the Search Box helps you find any file on your PC.", "a": true}, {"t": "tf", "q": "If an app on your laptop doesn't open, try reinstalling it.", "a": true}, {"t": "tf", "q": "You can ask your teacher to help solve the problems that face you through the Internet.", "a": true}, {"t": "tf", "q": "If you are looking for a Word file, look in the Documents folder.", "a": true}, {"t": "tf", "q": "To solve the problem of a mouse not working, a new mouse should be bought.", "a": true}, {"t": "tf", "q": "If the app still won't open, restart your computer and try again.", "a": true}, {"t": "tf", "q": "To solve the problem of the screen not displaying information, press Ctrl + Alt + Del together for a short time.", "a": true}, {"t": "tf", "q": "Restarting the device helps to solve most problems.", "a": true}, {"t": "tf", "q": "PowerPoint is used to make presentations.", "a": true}, {"t": "tf", "q": "To solve the problem of a malfunctioning mouse, a new keyboard is purchased.", "a": false}, {"t": "tf", "q": "Software Update is one of the suggested solutions to solve the problem of an app not opening.", "a": true}, {"t": "tf", "q": "When the keyboard is not typing, we can restart the computer.", "a": true}, {"t": "tf", "q": "Excel is a Microsoft program that creates presentations.", "a": false}, {"t": "mcq", "q": "Press and hold \"Ctrl + Alt + Del\" when the ____.", "o": ["screen freezes", "app won't open", "pointer doesn't work", "find a file"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Uninstall and reinstall the app when the ____.", "o": ["app won't open", "screen freezes", "pointer doesn't work", "find a file"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Do a search using the Search Box next to the Start button to ____.", "o": ["find a file", "screen freezes", "app won't open", "pointer doesn't work"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Check the mouse connection to the motherboard when the ____.", "o": ["pointer doesn't work", "screen freezes", "app won't open", "find a file"], "a": 0, "shuffle": true}]}, {"id": "u1l6", "title": "Sources of Data Collection and Analysis", "q": [{"t": "mcq", "q": "The first step of solving any problem is ____ the data.", "o": ["graphing", "collecting", "analyzing", "reviewing"], "a": 1}, {"t": "mcq", "q": "You can collect data from a variety of sources, such as ____.", "o": ["social media", "records", "blogs", "none of them"], "a": 1}, {"t": "mcq", "q": "Inside a science lab, we do a lot of ____ to collect data.", "o": ["surveys", "interviews", "experiments", "graphing"], "a": 2}, {"t": "mcq", "q": "Before you show your results on charts, you should ____ them.", "o": ["share them online with others", "analyze", "remove", "delete"], "a": 1}, {"t": "mcq", "q": "When collecting data, be sure to use ____ sources.", "o": ["unreliable", "reliable", "fake", "unknown"], "a": 1}, {"t": "mcq", "q": "____ are trusted sources that you can collect information from.", "o": ["Surveys, interviews, and experiments", "Social media websites", "Entertainment videos", "News interviews"], "a": 0}, {"t": "mcq", "q": "The best way to collect information is getting it from ____.", "o": ["Facebook", "books", "WhatsApp", "trends"], "a": 1}, {"t": "mcq", "q": "The best way to interpret a lot of data is to look for ____.", "o": ["records", "surveys", "trends", "interviews"], "a": 2}, {"t": "mcq", "q": "You can collect data from ____.", "o": ["surveys", "cameras", "screens", "printers"], "a": 0}, {"t": "mcq", "q": "____ is the best software that can be used to analyze data.", "o": ["Google Chrome", "Excel", "PowerPoint", "Word"], "a": 1}, {"t": "mcq", "q": "Which of the following programs do you prefer to create a graph?", "o": ["PowerPoint", "Paint", "Word", "Excel"], "a": 3}, {"t": "mcq", "q": "You can use ____ whether they are printed or digital to collect data.", "o": ["books", "interviews", "experiments", "none of them"], "a": 0}, {"t": "mcq", "q": "____ are trusted sources for collecting data.", "o": ["Books", "Social media sites", "Hackers", "Unknown emails"], "a": 0}, {"t": "mcq", "q": "After analyzing the data, you can ____ it.", "o": ["collect", "share", "graph", "send"], "a": 2}, {"t": "mcq", "q": "A ____ is a common graph for presenting information.", "o": ["line graph", "circle graph", "bar graph", "pie graph"], "a": 2}, {"t": "tf", "q": "Scientists can solve problems by collecting, analyzing, and graphing data.", "a": true}, {"t": "tf", "q": "You can collect data from many different sources.", "a": true}, {"t": "tf", "q": "Surveys are considered the most common source of collecting data.", "a": true}, {"t": "tf", "q": "Paint program is one of the useful ICT tools for analyzing and graphing data.", "a": false}, {"t": "tf", "q": "It is preferred to graph the data collected about a problem before analyzing it.", "a": false}, {"t": "tf", "q": "Sources of data collection include records and reports.", "a": true}, {"t": "tf", "q": "The best way to interpret a lot of data is to look for recurring patterns.", "a": true}, {"t": "tf", "q": "There are two types of books: printed and digital.", "a": true}, {"t": "tf", "q": "Word is the program that is used to graph data on computers.", "a": false}, {"t": "tf", "q": "You must make sure that the collected information about a phenomenon or a problem is trusted.", "a": true}, {"t": "tf", "q": "Graphs are a good way to display and compare results.", "a": true}, {"t": "tf", "q": "After collecting data, we can analyze it.", "a": true}, {"t": "tf", "q": "Surveys and experiments are the most common sources of data collection.", "a": true}, {"t": "tf", "q": "Collecting data is the first step to solve problems.", "a": true}, {"t": "tf", "q": "Collecting data is the last step to solve problems.", "a": false}, {"t": "tf", "q": "We can't collect data from books.", "a": false}, {"t": "tf", "q": "We can make a graph using Excel program.", "a": true}, {"t": "tf", "q": "Entertainment videos and press interviews are credible or reliable sources for collecting data.", "a": false}, {"t": "tf", "q": "Magazines, books, and articles are reliable sources for collecting data.", "a": true}, {"t": "mcq", "q": "____ is one of the programs used for representing data graphically.", "o": ["Excel", "bar", "trends", "Analyzing"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "During ____, you must ensure that the data is trusted.", "o": ["data collection", "Excel", "bar", "trends"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "____ data is very important before drawing a chart.", "o": ["Analyzing", "Excel", "bar", "data collection"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "The best way to interpret a lot of data is to look for ____.", "o": ["trends", "Excel", "bar", "Analyzing"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "You can use ____ graphs to compare the populations of two cities.", "o": ["bar", "Excel", "trends", "data collection"], "a": 0, "shuffle": true}]}, {"id": "u2l1", "title": "Protection from Internet Risks", "q": [{"t": "mcq", "q": "Ways of communicating online include ____.", "o": ["computers", "tablets", "phones", "all of them"], "a": 3}, {"t": "mcq", "q": "People may use ____ to communicate together.", "o": ["spam messages", "instant messages", "personal information", "none of them"], "a": 1}, {"t": "mcq", "q": "You should make sure that only ____ can view your information.", "o": ["your friends", "your family", "strangers", "both a and b"], "a": 3}, {"t": "mcq", "q": "Some individuals communicate online to steal your ____.", "o": ["personal information", "reports", "pictures", "games"], "a": 0}, {"t": "mcq", "q": "If someone sent you a friend request on a social networking site, you must ____.", "o": ["close the device", "delete the friend request", "check his identity", "data theft"], "a": 2}, {"t": "mcq", "q": "Which of the following is not a method of online communication?", "o": ["Email", "Instant messaging", "Forums", "Fax machine"], "a": 3}, {"t": "mcq", "q": "Be sure your privacy settings on social media allow access only to ____.", "o": ["friends and family", "strangers", "everyone online", "hackers"], "a": 0}, {"t": "mcq", "q": "It is preferable not to publish some personal data, such as your ____.", "o": ["passwords", "phone number", "both of them", "none of them"], "a": 2}, {"t": "mcq", "q": "If you view an inappropriate site, what should you do?", "o": ["Stop using technology.", "Keep the site open.", "Open the site again.", "Leave the site."], "a": 3}, {"t": "mcq", "q": "If your friend sent you a file and you want to save it on your device, you should ____ the file.", "o": ["download", "block", "scan", "delete"], "a": 0}, {"t": "mcq", "q": "If one of your friends sends you a scary and weird image, you should ____.", "o": ["send that image to your friends", "tell your parents to help you", "copy the image on your device", "send a thank you message to the sender"], "a": 1}, {"t": "mcq", "q": "Your ____ includes your name, address, and your date of birth.", "o": ["personal data", "link", "download", "spam"], "a": 0}, {"t": "mcq", "q": "You shouldn't communicate with ____ on social media sites.", "o": ["your school friend", "a friend of yours", "an unknown person", "your family"], "a": 2}, {"t": "mcq", "q": "Be careful when downloading a file because viruses can ____.", "o": ["protect your information", "track your information", "clean your computer", "improve your device speed"], "a": 1}, {"t": "mcq", "q": "Saving a file from the Internet to your computer is called ____.", "o": ["share", "download", "upload", "block"], "a": 1}, {"t": "mcq", "q": "Before downloading any file, always check the ____ is trusted.", "o": ["file size", "website", "speed", "file name"], "a": 1}, {"t": "mcq", "q": "Viruses can ____.", "o": ["damage your file", "damage the mouse", "connect to the Internet", "help your files"], "a": 0}, {"t": "mcq", "q": "If a video file was sent by an unknown person on your social media account, you must ____.", "o": ["download the file to watch it", "tell your parents and don't open the file", "tell your friends", "open the file, then tell your parents"], "a": 1}, {"t": "mcq", "q": "If you get a message from a stranger and it tells you to download a file to watch a funny video, what should you do?", "o": ["Download the video to watch later.", "Delete the message.", "Ignore the message.", "Both b and c"], "a": 3}, {"t": "mcq", "q": "Some files on the Internet may have ____ that can damage your computer.", "o": ["information", "viruses", "data", "photos"], "a": 1}, {"t": "tf", "q": "One of the dangers of the Internet is that others can use your personal data.", "a": true}, {"t": "tf", "q": "Always be kind and honest when communicating with others.", "a": true}, {"t": "tf", "q": "It's necessary to know the identity of the person you're communicating with online.", "a": true}, {"t": "tf", "q": "Computers and smartphones are used to communicate via the Internet.", "a": true}, {"t": "tf", "q": "It is safe to click on links that you are unsure of.", "a": false}, {"t": "tf", "q": "You cannot see a video after downloading it without the Internet.", "a": false}, {"t": "tf", "q": "You must check the privacy settings in the social networking sites.", "a": true}, {"t": "tf", "q": "You will be safe online if you share your personal data.", "a": false}, {"t": "tf", "q": "People can use instant messages and emails to communicate.", "a": true}, {"t": "tf", "q": "You should not share your address and school name on social media.", "a": true}, {"t": "tf", "q": "Online forums are one way to communicate on the Internet.", "a": true}, {"t": "tf", "q": "Downloading an image on your device means placing a copy of it on the Internet.", "a": false}, {"t": "tf", "q": "Your school name is considered personal information.", "a": true}, {"t": "tf", "q": "If you are unsure about a link, you should not click it.", "a": true}, {"t": "tf", "q": "All people online are kind and trustworthy.", "a": false}, {"t": "tf", "q": "The risks of downloading files to your computer include the possibility that these files may contain viruses.", "a": true}, {"t": "tf", "q": "You can download files on your device without the Internet.", "a": false}, {"t": "tf", "q": "Your personal information should be public for all users to see and save.", "a": false}, {"t": "tf", "q": "Viruses are useful software for your computer.", "a": false}, {"t": "tf", "q": "It is not necessary to know the identity of the person you are having a conversation with over the Internet.", "a": false}, {"t": "mcq", "q": "Personal information ...", "o": ["may include your address or your name.", "allow you to communicate online.", "track your information.", "protects your computer."], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Instant messages ...", "o": ["allow you to communicate online.", "may include your address or your name.", "track your information.", "clean your computer."], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Viruses ...", "o": ["track your information.", "allow you to communicate online.", "may include your address or your name.", "improve your device speed."], "a": 0, "shuffle": true}, {"t": "mcq", "q": "When you ____ a file, you save it to your device.", "o": ["download", "privacy settings", "personal data", "instant messages"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Check your ____ on social media sites such as Facebook and Instagram.", "o": ["privacy settings", "download", "personal data", "instant messages"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Your name and address are considered ____.", "o": ["personal data", "download", "privacy settings", "instant messages"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "You can use ____ to communicate with your friends.", "o": ["instant messages", "download", "privacy settings", "personal data"], "a": 0, "shuffle": true}]}, {"id": "u2l2", "title": "Proper and Ethical Use of Information Technology", "q": [{"t": "mcq", "q": "____ is the feature used to mention one of your friends on social media sites.", "o": ["Liking", "Sending", "Tagging", "Data theft"], "a": 2}, {"t": "mcq", "q": "When you tag someone, this means you ____ that person in the post.", "o": ["block", "identify", "ignore", "none of them"], "a": 1}, {"t": "mcq", "q": "ICT tools have ____ and negative effects.", "o": ["download", "positive", "normal", "none of them"], "a": 1}, {"t": "mcq", "q": "____ sites may publish inaccurate and harmful material.", "o": ["Scientific", "Trusted", "Banned", "Educational"], "a": 2}, {"t": "mcq", "q": "One of the advantages of using ICT tools in our lives is ____.", "o": ["privacy", "easy access to information", "respecting the law", "none of them"], "a": 1}, {"t": "mcq", "q": "You should ask your friends for permission before tagging them in a post to respect their ____.", "o": ["piracy", "privacy", "identity", "none of them"], "a": 1}, {"t": "mcq", "q": "____ is one of the most important things to consider when sharing information.", "o": ["Plagiarism", "Crediting the source", "Tagging", "None of them"], "a": 1}, {"t": "mcq", "q": "____ is from the negative effects of using ICT tools.", "o": ["Obtaining information easily", "Communicating with friends", "Eye strain and headache", "Viewing the latest news"], "a": 2}, {"t": "mcq", "q": "Spending a lot of time using technology can cause ____.", "o": ["happiness", "headaches", "activity", "health"], "a": 1}, {"t": "mcq", "q": "____ lets others know where the information you are sharing came from.", "o": ["Asking for permission", "Searching", "Crediting the sources", "Piracy"], "a": 2}, {"t": "mcq", "q": "One of the ____ effects of using ICT is easy access to required information.", "o": ["program", "positive", "devices", "negative"], "a": 1}, {"t": "mcq", "q": "One of the positive effects of ICT tools is ____.", "o": ["getting eye strain", "seeing something that upsets you", "downloading videos or photos", "all of them"], "a": 2}, {"t": "mcq", "q": "Spending a lot of time using technology makes you feel ____.", "o": ["happy", "lazy", "active", "healthy"], "a": 1}, {"t": "mcq", "q": "One of the advantages of ICT tools is ____.", "o": ["data theft", "helping people with disabilities", "overuse of electronic devices", "none of them"], "a": 1}, {"t": "mcq", "q": "One of the positive effects of the Internet is ____.", "o": ["accessing information quickly", "data theft", "identity theft", "both b and c"], "a": 0}, {"t": "mcq", "q": "Banned websites may contain ____ content.", "o": ["inaccurate", "unethical", "harmful", "all of them"], "a": 3}, {"t": "mcq", "q": "When you use the Internet, don't go to ____ sites.", "o": ["banned", "sports", "food", "educational"], "a": 0}, {"t": "mcq", "q": "Before posting any information on social media, ask yourself: ____?", "o": ["Do you harm anyone", "Is this post kind", "Is this content good", "All of them"], "a": 3}, {"t": "tf", "q": "You should use ICT tools wisely and ethically.", "a": true}, {"t": "tf", "q": "When you tag someone, they can see your post.", "a": true}, {"t": "tf", "q": "Communicating with friends is one of the negative effects of ICT tools.", "a": false}, {"t": "tf", "q": "You can share information about your friends on social media sites without their permission.", "a": false}, {"t": "tf", "q": "It's not important to credit a source that provides you with information.", "a": false}, {"t": "tf", "q": "You should respect the law while using the Internet.", "a": true}, {"t": "tf", "q": "Before you post something, ask yourself: Is this post kind to others?", "a": true}, {"t": "tf", "q": "Overusage of technology devices may cause eye strain and headaches.", "a": true}, {"t": "tf", "q": "You should go on banned sites.", "a": false}, {"t": "tf", "q": "One of the negative consequences of ICT tools is that you may come across something online that upsets you.", "a": true}, {"t": "tf", "q": "One of the negative effects of using ICT is communication with friends.", "a": false}, {"t": "tf", "q": "Headaches and eye strain are considered positive effects of ICT tools.", "a": false}, {"t": "tf", "q": "Using ICT tools for too long can keep you active and social.", "a": false}, {"t": "tf", "q": "You must get the permission of someone you want to tag.", "a": true}, {"t": "tf", "q": "Banned sites may publish accurate, moral, and useful material.", "a": false}, {"t": "tf", "q": "All answers to any questions on Google are correct and accurate.", "a": false}, {"t": "tf", "q": "You can mention a friend on social media sites using the tag.", "a": true}, {"t": "tf", "q": "One of the positive effects of information and communication technology is downloading videos on your computer.", "a": true}, {"t": "tf", "q": "One of the negative effects of using ICT tools is easy access to information.", "a": false}, {"t": "tf", "q": "You shouldn't go on banned sites.", "a": true}, {"t": "tf", "q": "One of the disadvantages of ICT is that you can upload and download files.", "a": false}, {"t": "tf", "q": "Always think before you post about yourself or other people.", "a": true}, {"t": "mcq", "q": "Adam tags his friend in an old image without his permission.", "o": ["Negative effect", "Positive effect"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Lara asks her friend to tag her in a picture before she posts it online.", "o": ["Positive effect", "Negative effect"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Sarah shares valuable information without crediting the source.", "o": ["Negative effect", "Positive effect"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Ahmed works on his computer all day without taking any rest.", "o": ["Negative effect", "Positive effect"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Eyad presents information via PowerPoint, along with its sources.", "o": ["Positive effect", "Negative effect"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Lina asks her teacher first before she goes on a new website.", "o": ["Positive effect", "Negative effect"], "a": 0, "shuffle": true}]}, {"id": "u2l3", "title": "Internet Search Processes", "q": [{"t": "mcq", "q": "You can use ____ to search for information online.", "o": ["results", "Excel", "a search engine", "books"], "a": 2}, {"t": "mcq", "q": "You should choose browsers that ____ you before entering unsafe sites.", "o": ["block", "allow", "search", "warn"], "a": 3}, {"t": "mcq", "q": "Using ____ is one of the methods for children to search online.", "o": ["unsafe sites", "unknown sites", "search engines for children", "search engines for adults"], "a": 2}, {"t": "mcq", "q": "If you get a warning message when surfing the Internet, ____ to the site.", "o": ["proceed", "do not proceed", "go", "log in"], "a": 1}, {"t": "mcq", "q": "You can search using ____ if you are searching for information on an image.", "o": ["videos", "images", "links", "none of them"], "a": 1}, {"t": "mcq", "q": "The sign ____ is used while searching on the Internet before words that you want to ignore (exclude) in the search results.", "o": ["-", "+", "#", "/"], "a": 0}, {"t": "mcq", "q": "Some websites may include ____ to avoid seeing inappropriate videos.", "o": ["antivirus", "personal data", "filters", "hardware"], "a": 2}, {"t": "mcq", "q": "To search for an exact sentence, we put the sentence between ____.", "o": ["+ +", "= =", "\" \"", "@ @"], "a": 2}, {"t": "mcq", "q": "Search engines set up for children show ____ results.", "o": ["inappropriate", "random", "adult", "age-appropriate"], "a": 3}, {"t": "mcq", "q": "You can search online using ____.", "o": ["words", "images", "both a and b", "none of them"], "a": 2}, {"t": "mcq", "q": "The + sign before a word tells the search engine to ____ that word in the search results.", "o": ["avoid", "include", "ignore", "neglect"], "a": 1}, {"t": "mcq", "q": "To search for summer fruits avoiding peach, type ____ in the search engine.", "o": ["summer fruits + peaches", "summer fruits with peaches", "summer fruits - peaches", "summer fruits and peaches"], "a": 2}, {"t": "mcq", "q": "Use the ____ button to search using an image.", "o": ["camera", "microphone", "mouse", "printer"], "a": 0}, {"t": "mcq", "q": "When an unknown person sends you a warning message via the Internet, you must ____.", "o": ["ask your parents for help", "open the message", "send a friend request to the sender", "publish the message"], "a": 0}, {"t": "mcq", "q": "When searching for the question: how long is the River Nile, it is preferable to place it between ____.", "o": ["signs + +", "sign -", "quotation marks \" \"", "signs # #"], "a": 2}, {"t": "mcq", "q": "To access websites online, you can use ____.", "o": ["Excel", "Word", "PowerPoint", "a browser"], "a": 3}, {"t": "tf", "q": "Some popular browsers have search engines set up just for children.", "a": true}, {"t": "tf", "q": "By using images, you can search for information instead of words.", "a": true}, {"t": "tf", "q": "Safe browsers send an alert to users when they try to visit a banned site.", "a": true}, {"t": "tf", "q": "Learning smart search techniques is a waste of time.", "a": false}, {"t": "tf", "q": "To ensure that your search does not include unwanted results, you can add the sign ( + ).", "a": false}, {"t": "tf", "q": "Browsers specialized for kids display content appropriate for their age.", "a": true}, {"t": "tf", "q": "To search for an exact sentence, we put it between quotation marks.", "a": true}, {"t": "tf", "q": "While searching for a specific sentence, you can use the $ sign.", "a": false}, {"t": "tf", "q": "The (+) sign is used to get unwanted results in the search process on the Internet.", "a": false}, {"t": "tf", "q": "Browsers specialized for kids allow parental control over their kids.", "a": true}, {"t": "tf", "q": "While searching online, you can use the (-) sign before words you want to avoid (ignore) from the results.", "a": true}, {"t": "tf", "q": "You should proceed to the site if you receive a warning message.", "a": false}, {"t": "tf", "q": "We have to choose browsers that don't warn users when they download a harmful app.", "a": false}, {"t": "tf", "q": "ICT tools help search for information through the Internet.", "a": true}, {"t": "mcq", "q": "A browser ...", "o": ["is an application that helps you access websites online.", "if you would like the search engine to avoid this word.", "if you are searching for a particular phrase.", "if you need these words to be included in your search."], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Add the + sign before a word ...", "o": ["if you need these words to be included in your search.", "is an application that helps you access websites online.", "if you would like the search engine to avoid this word.", "if you are searching for a particular phrase."], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Add the - sign before a word ...", "o": ["if you would like the search engine to avoid this word.", "is an application that helps you access websites online.", "if you need these words to be included in your search.", "if you are searching for a particular phrase."], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Put the statement inside quotation marks ...", "o": ["if you are searching for a particular phrase.", "is an application that helps you access websites online.", "if you would like the search engine to avoid this word.", "if you need these words to be included in your search."], "a": 0, "shuffle": true}]}, {"id": "u2l4", "title": "Authorities Responsible for Solving Internet Problems", "q": [{"t": "mcq", "q": "____ is a repeated, unkind (bad) behavior towards someone.", "o": ["Hacking", "Identity theft", "Bullying", "None of them"], "a": 2}, {"t": "mcq", "q": "If you find an account with your name and personal photo on social media sites, this is considered ____.", "o": ["bullying", "a spam message", "a virus", "identity theft"], "a": 3}, {"t": "mcq", "q": "Cyberbullying involves sending ____ messages.", "o": ["happy", "hurtful", "funny", "short"], "a": 1}, {"t": "mcq", "q": "If your friend sends you a friend request on a social networking site, you must ____.", "o": ["close the device", "delete the friend request", "check his identity", "block him"], "a": 2}, {"t": "mcq", "q": "If you are bullied on a social networking site, you should ____.", "o": ["tell your parents", "bully them", "both of them", "none of them"], "a": 0}, {"t": "mcq", "q": "____ is when a person behaves badly towards another person repeatedly.", "o": ["Critical thinking", "Bullying", "Collaborative", "Experiments exchange"], "a": 1}, {"t": "mcq", "q": "____ is someone impersonating your personal information on social media.", "o": ["Antivirus", "Download", "Identity theft", "None of them"], "a": 2}, {"t": "mcq", "q": "If a stranger sends you a message to bully you, what should you do?", "o": ["Share the message.", "Block the person.", "Bully them back.", "None of them."], "a": 1}, {"t": "mcq", "q": "You shouldn't communicate with ____ on social media sites.", "o": ["your school friend", "a friend of yours", "an unknown person", "all of them"], "a": 2}, {"t": "mcq", "q": "____ is someone using your personal information badly.", "o": ["Cooperation", "Identity theft", "Exchange experience", "Software update"], "a": 1}, {"t": "mcq", "q": "____ can include hurtful posts, messages, or texts.", "o": ["Tagging", "Bullying", "Blocking", "Spam"], "a": 1}, {"t": "mcq", "q": "____ in Egypt is responsible for dealing with all kinds of Internet crimes.", "o": ["The Ministry of Education", "The Ministry of Communication", "The Ministry of Health", "The General Department for Combating Internet Crimes"], "a": 3}, {"t": "mcq", "q": "If you feel uncomfortable, you can ____ the one who bullies you.", "o": ["block", "share", "send", "like"], "a": 0}, {"t": "mcq", "q": "Some individuals communicate online to steal your ____.", "o": ["personal information", "games", "reports", "food"], "a": 0}, {"t": "tf", "q": "The best way to avoid Internet problems is not to use the Internet.", "a": false}, {"t": "tf", "q": "Online bullying is a repeated, kind behavior towards someone.", "a": false}, {"t": "tf", "q": "Online bullying includes bad posts or bad messages.", "a": true}, {"t": "tf", "q": "Make sure not to contact anyone you don't know.", "a": true}, {"t": "tf", "q": "Communication with an unknown person may expose you to bullying.", "a": true}, {"t": "tf", "q": "Identity theft means that someone is using your personal information.", "a": true}, {"t": "tf", "q": "You can ask your teacher for help in solving problems you face online.", "a": true}, {"t": "tf", "q": "Identity theft is a repeated, unkind behavior towards someone.", "a": false}, {"t": "tf", "q": "Identity theft means that someone is using your personal data without permission.", "a": true}, {"t": "tf", "q": "Internet problems are common, so you should protect yourself.", "a": true}, {"t": "tf", "q": "It is safe to communicate with unknown people online.", "a": false}, {"t": "tf", "q": "Take care of people you don't know on social media; they may communicate to steal your data.", "a": true}, {"t": "tf", "q": "Harmful and inappropriate posts are considered a form of cyberbullying.", "a": true}, {"t": "tf", "q": "Bullying is repeated unkind behavior towards someone.", "a": true}, {"t": "tf", "q": "When you block someone, they can see your posts.", "a": false}, {"t": "tf", "q": "When you block someone, he can't see your posts.", "a": true}, {"t": "tf", "q": "Use the download feature to block people that you don't want to communicate with on social media.", "a": false}, {"t": "tf", "q": "If someone steals your identity, he can use your personal information.", "a": true}, {"t": "mcq", "q": "Someone is using your personal information and may have access to your social media accounts. The problem is ____.", "o": ["identity theft", "bullying", "spam", "a virus"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Your identity or a family member's identity may get stolen online, and they could see your address, email, or phone number. The problem is ____.", "o": ["identity theft", "bullying", "spam", "a virus"], "a": 0, "shuffle": true}]}, {"id": "u2l5", "title": "Digital Security", "q": [{"t": "mcq", "q": "The password that contains your birth date is ____.", "o": ["strong", "safe", "weak", "recommended"], "a": 2}, {"t": "mcq", "q": "It is better to choose ____ passwords for your different accounts.", "o": ["identical", "different", "similar", "random"], "a": 1}, {"t": "mcq", "q": "A strong password must include at least ____ characters.", "o": ["six", "eight", "ten", "four"], "a": 1}, {"t": "mcq", "q": "The ____ program protects your devices from risks that cause harm.", "o": ["Word", "PowerPoint", "antivirus", "virus"], "a": 2}, {"t": "mcq", "q": "A password manager helps ____ strong passwords.", "o": ["create", "store", "share", "both a and b"], "a": 3}, {"t": "mcq", "q": "You can protect your personal accounts on the Internet by creating ____.", "o": ["strong passwords", "personal information", "your home", "your date of birth"], "a": 0}, {"t": "mcq", "q": "One of the strongest passwords from the following is ____.", "o": ["Mostafa", "Azm@23y#", "12345678", "a2bz#35"], "a": 1}, {"t": "mcq", "q": "____ enables someone to access your computer through the Internet.", "o": ["Curiosity", "Hacking", "Sharing", "Bullying"], "a": 1}, {"t": "mcq", "q": "You should protect your devices with ____ software.", "o": ["small", "Word", "antivirus", "Excel"], "a": 2}, {"t": "mcq", "q": "Your password shouldn't include ____.", "o": ["numbers", "personal details", "letters", "symbols"], "a": 1}, {"t": "mcq", "q": "One of the ways to be safe when using the Internet is using ____ passwords.", "o": ["short", "strong", "different", "both b and c"], "a": 3}, {"t": "mcq", "q": "The software that removes viruses is called ____.", "o": ["antivirus", "videos", "presentation", "spam"], "a": 0}, {"t": "mcq", "q": "Which of the following is a harmful program?", "o": ["Virus", "Antivirus", "Windows", "Excel"], "a": 0}, {"t": "mcq", "q": "It is difficult to remember a lot of passwords, so use a ____ management system.", "o": ["software", "hardware", "program", "password"], "a": 3}, {"t": "mcq", "q": "To create a strong password, it must include ____.", "o": ["letters only", "numbers only", "special characters", "all of them"], "a": 3}, {"t": "mcq", "q": "Some files on the Internet may have ____ that can damage your computer.", "o": ["information", "viruses", "data", "photos"], "a": 1}, {"t": "mcq", "q": "Which of the following passwords is considered a weak password?", "o": ["Mostafa@2 12#&", "Ali@94fg&", "Hany12", "pass3%Qz-12"], "a": 2}, {"t": "tf", "q": "Strong passwords are easy to guess.", "a": false}, {"t": "tf", "q": "It is important to have a strong password to protect your accounts.", "a": true}, {"t": "tf", "q": "Viruses are useful software for your computer.", "a": false}, {"t": "tf", "q": "Antivirus is software that is used to protect your files from damage.", "a": true}, {"t": "tf", "q": "Make sure you choose strong passwords that nobody can guess.", "a": true}, {"t": "tf", "q": "The password (ABC123) is considered a strong password.", "a": false}, {"t": "tf", "q": "A good antivirus program can fix damaged files.", "a": true}, {"t": "tf", "q": "It is necessary to include letters, numbers, and special symbols in your passwords.", "a": true}, {"t": "tf", "q": "A strong password should be at least eight characters.", "a": true}, {"t": "tf", "q": "Use the same password for all your accounts.", "a": false}, {"t": "tf", "q": "The password (Vim!@QdvL756) is considered a strong password.", "a": true}, {"t": "tf", "q": "The more difficult the password for your account, the greater the risk of being hacked.", "a": false}, {"t": "mcq", "q": "It can cause big problems.", "o": ["A virus", "An antivirus", "Both of them", "None of them"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "It can fix damaged files.", "o": ["An antivirus", "A virus", "Both of them", "None of them"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "It is software that can remove viruses that affect your device.", "o": ["An antivirus", "A virus", "Both of them", "None of them"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "It can send an email to everyone on your computer.", "o": ["A virus", "An antivirus", "Both of them", "None of them"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "It catches viruses before they affect your device.", "o": ["An antivirus", "A virus", "Both of them", "None of them"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "It can delete your files.", "o": ["A virus", "An antivirus", "Both of them", "None of them"], "a": 0, "shuffle": true}]}, {"id": "u2l6", "title": "Practical Project", "q": [{"t": "mcq", "q": "You can prepare digital reports about the subject of your studies using ____.", "o": ["PowerPoint", "a video conference", "posters", "all of them"], "a": 3}, {"t": "mcq", "q": "Use the ____ program to prepare an interesting and fun presentation.", "o": ["Word", "PowerPoint", "Excel", "Paint"], "a": 1}, {"t": "mcq", "q": "A ____ is required to conduct a video conference.", "o": ["printer", "camera", "scanner", "none of them"], "a": 1}, {"t": "mcq", "q": "____ is a fun way to create a digital report as sound effects can be added.", "o": ["Word", "Excel", "PowerPoint", "A poster"], "a": 2}, {"t": "mcq", "q": "Using PowerPoint, you can add ____.", "o": ["texts only", "sounds only", "pictures only", "all of them"], "a": 3}, {"t": "mcq", "q": "When you are creating a poster, make sure the text is ____.", "o": ["too big", "too small", "easy to read", "none of them"], "a": 2}, {"t": "mcq", "q": "To create a creative poster, you should choose ____.", "o": ["fun colors", "photos", "cutouts", "all of them"], "a": 3}, {"t": "tf", "q": "You can use PowerPoint, video conference, or posters to present your digital report.", "a": true}, {"t": "tf", "q": "PowerPoint doesn't allow you to make brightly colored advertising posters.", "a": false}, {"t": "tf", "q": "Excel is a Microsoft program that creates presentations.", "a": false}, {"t": "tf", "q": "You can present your digital reports through video communication.", "a": true}, {"t": "tf", "q": "When you are designing a poster, there is no need to credit the sources.", "a": false}, {"t": "tf", "q": "Laptops often have built-in cameras for video communication.", "a": true}, {"t": "tf", "q": "Always make sure that the text is small enough in your poster.", "a": false}, {"t": "tf", "q": "Make sure the font sizes of the headings and subheadings in a poster are consistent.", "a": true}, {"t": "tf", "q": "Crediting sources of information is not important when creating a report.", "a": false}, {"t": "tf", "q": "When creating a poster, always make sure that the text is easy to read.", "a": true}, {"t": "tf", "q": "Posters should include fun colors, drawings, photos, or cutouts to attract people.", "a": true}, {"t": "tf", "q": "PowerPoint doesn't allow adding effects or images to the slides.", "a": false}, {"t": "tf", "q": "You can make a video conference to present your research.", "a": true}, {"t": "tf", "q": "PowerPoint doesn't allow you to add video to slides.", "a": false}, {"t": "mcq", "q": "I can create slideshows. Who am I?", "o": ["PowerPoint", "A poster", "Excel", "A printer"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "The presentation may include pictures and sound effects. Which program is it made with?", "o": ["PowerPoint", "Excel", "Paint", "Notepad"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "You should choose fun colors when creating me. Who am I?", "o": ["A poster", "A virus", "A printer", "A password"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "Make sure the text is large enough when designing me. Who am I?", "o": ["A poster", "A virus", "A mouse", "A password"], "a": 0, "shuffle": true}, {"t": "mcq", "q": "I can present your ideas even if you don't have a device. Who am I?", "o": ["A poster", "A video conference", "A virus", "An antivirus"], "a": 0, "shuffle": true}]}];
+const UNITS = ["Unit 1 · The Role of Technology in Our Lives", "Unit 2 · Digital Safety and Security Precautions"];
+const QPL = 10;          // عدد بوابات/أسئلة كل مرحلة (يتغير هنا)
+const HEARTS = 5;        // عدد المحاولات في المرحلة
+const Q_SECONDS = 35;    // وقت السؤال
+const GEM_POINTS = 25;
+const HINT_COST = 30;
+const NLEVELS = BANK.length;
+
+/* ============ أدوات ============ */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const k in props) {
+    const v = props[k];
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, rnd = Math.random) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const slug = n => (n.trim().toLowerCase().replace(/\s+/g, "-").replace(/[^\p{L}\p{N}-]/gu, "").slice(0, 24)) || "player";
+const sum = a => a.reduce((x, y) => x + (y || 0), 0);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+};
+function ago(ts) {
+  const s = Math.max(1, Math.round((Date.now() - ts) / 1000));
+  if (s < 60) return "منذ لحظات";
+  const m = Math.round(s / 60); if (m < 60) return m === 1 ? "منذ دقيقة" : m === 2 ? "منذ دقيقتين" : m <= 10 ? `منذ ${m} دقائق` : `منذ ${m} دقيقة`;
+  const hr = Math.round(m / 60); if (hr < 24) return hr === 1 ? "منذ ساعة" : hr === 2 ? "منذ ساعتين" : hr <= 10 ? `منذ ${hr} ساعات` : `منذ ${hr} ساعة`;
+  const d = Math.round(hr / 24); return d === 1 ? "منذ يوم" : d === 2 ? "منذ يومين" : d <= 10 ? `منذ ${d} أيام` : `منذ ${d} يومًا`;
+}
+let toastT = 0;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.add("hidden"), 2400);
+}
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.6 6.5 4.6c2 0 3.5 1 4.5 2.6 1-1.6 2.5-2.6 4.5-2.6 3.500 0 5.600 3.600 4.100 7.100C19.500 16.400 12 21 12 21z" fill="FILL" stroke="#ef476f" stroke-width="1.6"/></svg>';
+
+/* ============ الصوت ============ */
+let muted = LS.get("k4.mute", false), actx = null;
+function beep(f, d, type = "sine", vol = .06, delay = 0) {
+  if (muted) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime + delay, o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + d + .02);
+  } catch (e) { }
+}
+const sfx = {
+  ok() { beep(660, .12); beep(880, .2, "sine", .06, .1); },
+  bad() { beep(180, .3, "sawtooth", .05); },
+  gate() { beep(520, .08, "triangle"); },
+  gem() { beep(1040, .09, "sine", .05); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => beep(f, .22, "sine", .06, i * .12)); },
+  lose() { [330, 262, 196].forEach((f, i) => beep(f, .25, "sawtooth", .04, i * .15)); }
+};
+function paintSound() {
+  $("#btn-sound").innerHTML = muted
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="#8b7fb0" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="#8e6bd8" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.500 8.500a5 5 0 010 7M19 6a8.500 8.500 0 010 12"/></svg>';
+  $("#btn-sound").setAttribute("aria-pressed", String(!muted));
+}
+
+/* ============ لوحة الشرف (مشتركة إن أمكن، وإلا محلية) ============ */
+const FB_CONFIG = {
+  apiKey: "AIzaSyA0sooH-f6YXZRMnO7oYO6Mvm--CXPMSR4",
+  authDomain: "games-d08d9.firebaseapp.com",
+  projectId: "games-d08d9",
+  storageBucket: "games-d08d9.firebasestorage.app",
+  messagingSenderId: "897807877655",
+  appId: "1:897807877655:web:a0c74d72c7d676a667fe52"
+};
+const Board = {
+  db: null, fb: null, kind: "local", shared: false, canWrite: null, sPlayers: [], sLast: null,
+  local() { return LS.get("k4.board", { players: {}, last: null }); },
+  async initClaude() {
+    if (!(window.claude && claude.use)) return false;
+    const db = await Promise.race([claude.use("db"), new Promise(r => setTimeout(() => r(null), 6000))]);
+    if (!db) return false;
+    this.db = db; this.kind = "claude";
+    db.collection("g4players").onSnapshot(snap => { this.sPlayers = snap.docs.map(d => Object.assign({ id: d.id }, d.data())); Board.paint(); }, () => { });
+    db.doc("g4meta/last").onSnapshot(s => { this.sLast = s.exists ? s.data() : null; Board.paint(); }, () => { });
+    return true;
+  },
+  async initFirebase() {
+    const V = "10.12.2", base = "https://www.gstatic.com/firebasejs/" + V + "/";
+    const load = Promise.all([import(base + "firebase-app.js"), import(base + "firebase-firestore.js")]);
+    const [A, F] = await Promise.race([load, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 9000))]);
+    const app = A.initializeApp(FB_CONFIG), fs = F.getFirestore(app);
+    this.fb = { fs, F }; this.kind = "firebase";
+    F.onSnapshot(F.collection(fs, "g4players"), snap => { this.sPlayers = snap.docs.map(d => Object.assign({ id: d.id }, d.data())); Board.paint(); },
+      () => { Board.shared = false; Board.paint(); });
+    F.onSnapshot(F.doc(fs, "g4meta", "last"), s => { this.sLast = s.exists() ? s.data() : null; Board.paint(); }, () => { });
+    return true;
+  },
+  async init() {
+    try { this.shared = await this.initClaude(); } catch (e) { this.shared = false; }
+    if (!this.shared) { try { this.shared = await this.initFirebase(); } catch (e) { this.shared = false; } }
+    this.paint();
+  },
+  list() {
+    const m = new Map();
+    const add = r => { if (r && r.id && (!m.has(r.id) || (m.get(r.id).total || 0) < (r.total || 0))) m.set(r.id, r); };
+    if (this.shared) this.sPlayers.forEach(add);
+    if (!this.shared || this.canWrite === false) Object.values(this.local().players).forEach(add);
+    return [...m.values()].sort((a, b) => (b.total || 0) - (a.total || 0));
+  },
+  last() {
+    const l = this.local().last, s = this.sLast;
+    if (!this.shared) return l;
+    if (this.canWrite === false && l && (!s || (l.updatedAt || 0) > (s.updatedAt || 0))) return l;
+    return s || (this.canWrite === false ? l : null);
+  },
+  status() {
+    if (this.shared && this.canWrite !== false) return { cls: "ok", text: "لوحة مشتركة" };
+    if (this.shared) return { cls: "warn", text: "مشاهدة فقط · نتائجك تُحفظ على جهازك" };
+    return { cls: "warn", text: "لوحة محلية على هذا الجهاز" };
+  },
+  async save(rec) {
+    const lb = this.local(); lb.players[rec.id] = rec; lb.last = rec; LS.set("k4.board", lb);
+    if (this.shared) {
+      try {
+        if (this.kind === "claude") { await this.db.doc("g4players/" + rec.id).set(rec); await this.db.doc("g4meta/last").set(rec); }
+        else { const { fs, F } = this.fb; await F.setDoc(F.doc(fs, "g4players", rec.id), rec); await F.setDoc(F.doc(fs, "g4meta", "last"), rec); }
+        this.canWrite = true;
+      } catch (e) { this.canWrite = false; }
+    }
+    this.paint();
+  },
+  paint() { try { renderBoard(); } catch (e) { } }
+};
+function mkRecord(pl, levelScores, levelCorrect) {
+  const name = pl.name;
+  const lc = (levelCorrect || []).slice();
+  return { id: slug(name), name: name.slice(0, 18), total: sum(levelScores), done: levelScores.filter(x => x > 0).length, levelScores: levelScores.slice(), correct: sum(lc), a: pl.a || "cat", g: pl.g || "f", updatedAt: Date.now() };
+}
+
+/* ============ الحيوانات (رسومات SVG مرسومة بالكود) ============ */
+const ANIMALS = [
+  { k: "cat", ar: "قطة" }, { k: "lion", ar: "أسد" }, { k: "cheetah", ar: "فهد" },
+  { k: "horse", ar: "حصان" }, { k: "monkey", ar: "قرد" }, { k: "panda", ar: "باندا" }
+];
+const AN_KEYS = ANIMALS.map(a => a.k);
+const DK = "#4a2f3a";
+function eyes(x1, x2, y, r) {
+  return `<circle cx="${x1}" cy="${y}" r="${r}" fill="${DK}"/><circle cx="${x2}" cy="${y}" r="${r}" fill="${DK}"/>` +
+    `<circle cx="${x1 + 1.2}" cy="${y - 1.3}" r="${r * .36}" fill="#fff"/><circle cx="${x2 + 1.2}" cy="${y - 1.3}" r="${r * .36}" fill="#fff"/>`;
+}
+function blush(y, c = "#ff8fa3") { return `<circle cx="16.5" cy="${y}" r="3.6" fill="${c}" opacity=".5"/><circle cx="47.5" cy="${y}" r="3.6" fill="${c}" opacity=".5"/>`; }
+const FACES = {
+  cat() {
+    return `<polygon points="9,28 13,4 31,16" fill="#ff9f43"/><polygon points="55,28 51,4 33,16" fill="#ff9f43"/>
+<polygon points="15,22 17,10 25,16" fill="#ffc2d1"/><polygon points="49,22 47,10 39,16" fill="#ffc2d1"/>
+<ellipse cx="32" cy="37" rx="24" ry="21" fill="#ffae5c"/>
+<path d="M32 17v7M26 18l1.6 6M38 18l-1.6 6" stroke="#e07b1a" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="32" cy="43" rx="11" ry="8" fill="#fff1dc"/>${eyes(23, 41, 35, 3.5)}${blush(43)}
+<path d="M29 39.5h6l-3 3.6z" fill="#ff6b8b"/><path d="M32 43v2M32 45q-3 3.200-6.500 1M32 45q3 3.200 6.500 1" stroke="${DK}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M11 41l-8-2M11 45l-8 2M53 41l8-2M53 45l8 2" stroke="${DK}" stroke-width="1.2" opacity=".55" stroke-linecap="round"/>`;
+  },
+  lion() {
+    let m = ""; for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; m += `<circle cx="${32 + Math.cos(a) * 23}" cy="${35 + Math.sin(a) * 23}" r="9" fill="#d9822b"/>`; }
+    return `${m}<circle cx="32" cy="35" r="24" fill="#d9822b"/>
+<circle cx="15" cy="15" r="6.500" fill="#f4b860"/><circle cx="49" cy="15" r="6.500" fill="#f4b860"/><circle cx="15" cy="15" r="3.200" fill="#ffd9a0"/><circle cx="49" cy="15" r="3.200" fill="#ffd9a0"/>
+<circle cx="32" cy="37" r="19" fill="#ffd27a"/><ellipse cx="32" cy="44" rx="10" ry="7.500" fill="#fff0cf"/>${eyes(24.500, 39.500, 34, 3.300)}
+<path d="M28.500 39.500h7l-3.500 4z" fill="#a0522d"/><path d="M32 43.500v2.200M32 45.700q-3 3-6 .8M32 45.700q3 3 6 .8" stroke="${DK}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+${blush(42, "#ff9a8a")}`;
+  },
+  cheetah() {
+    const sp = [[20, 24], [27, 19], [37, 19], [44, 24], [14, 35], [50, 35], [24, 29], [40, 29]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1.8" fill="#7a4a1c"/>`).join("");
+    return `<circle cx="14" cy="17" r="6.800" fill="#ffcf5c"/><circle cx="50" cy="17" r="6.800" fill="#ffcf5c"/><circle cx="14" cy="17" r="3.200" fill="#a46a2c"/><circle cx="50" cy="17" r="3.200" fill="#a46a2c"/>
+<ellipse cx="32" cy="37" rx="22" ry="20" fill="#ffcf5c"/>${sp}
+<path d="M23 38q-1.500 8 3 12M41 38q1.500 8-3 12" stroke="#7a4a1c" stroke-width="2.400" fill="none" stroke-linecap="round"/>
+<ellipse cx="32" cy="44" rx="9" ry="6.500" fill="#fff3d6"/>${eyes(23.500, 40.500, 36, 3.200)}
+<path d="M29 40h6l-3 3.400z" fill="#7a4a1c"/><path d="M32 43.400v2M32 45.400q-3 3-6 .8M32 45.400q3 3 6 .8" stroke="${DK}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+  },
+  horse() {
+    return `<polygon points="14,22 15,3 28,15" fill="#a8662e"/><polygon points="50,22 49,3 36,15" fill="#a8662e"/>
+<polygon points="17,18 18,8 24,14" fill="#e6b08a"/><polygon points="47,18 46,8 40,14" fill="#e6b08a"/>
+<ellipse cx="32" cy="33" rx="19" ry="25" fill="#c47a3a"/><path d="M30 12h4l1.500 22h-7z" fill="#fff"/>
+<path d="M22 9Q32 2 42 9Q41 22 32 27Q23 22 22 9Z" fill="#5b3a1e"/>
+<ellipse cx="32" cy="50" rx="12.500" ry="8.500" fill="#e2a468"/><circle cx="27" cy="50.500" r="1.900" fill="#6b3d1c"/><circle cx="37" cy="50.500" r="1.900" fill="#6b3d1c"/>
+${eyes(22.500, 41.500, 34, 3.200)}<path d="M29 55q3 2 6 0" stroke="${DK}" stroke-width="1.500" fill="none" stroke-linecap="round"/>`;
+  },
+  monkey() {
+    return `<circle cx="9" cy="34" r="9" fill="#8a5a2e"/><circle cx="55" cy="34" r="9" fill="#8a5a2e"/><circle cx="9" cy="34" r="5" fill="#f3c9a0"/><circle cx="55" cy="34" r="5" fill="#f3c9a0"/>
+<circle cx="32" cy="31" r="23" fill="#8a5a2e"/>
+<circle cx="25" cy="34" r="9.500" fill="#f3c9a0"/><circle cx="39" cy="34" r="9.500" fill="#f3c9a0"/><ellipse cx="32" cy="44" rx="13" ry="9.500" fill="#f3c9a0"/>
+${eyes(26, 38, 34, 3)}<circle cx="29.500" cy="43" r="1.200" fill="${DK}"/><circle cx="34.500" cy="43" r="1.200" fill="${DK}"/>
+<path d="M25 48q7 6 14 0" stroke="${DK}" stroke-width="1.800" fill="none" stroke-linecap="round"/>${blush(45, "#ff8fa3")}`;
+  },
+  panda() {
+    return `<circle cx="13" cy="14" r="8.500" fill="#3b2f4a"/><circle cx="51" cy="14" r="8.500" fill="#3b2f4a"/>
+<circle cx="32" cy="37" r="23" fill="#fff" stroke="#cbb8ee" stroke-width="1.500"/>
+<ellipse cx="22" cy="35" rx="6" ry="8" transform="rotate(20 22 35)" fill="#3b2f4a"/><ellipse cx="42" cy="35" rx="6" ry="8" transform="rotate(-20 42 35)" fill="#3b2f4a"/>
+<circle cx="22.500" cy="35" r="2.800" fill="#fff"/><circle cx="41.500" cy="35" r="2.800" fill="#fff"/><circle cx="23" cy="35.300" r="1.400" fill="#3b2f4a"/><circle cx="41" cy="35.300" r="1.400" fill="#3b2f4a"/>
+<ellipse cx="32" cy="44" rx="3.800" ry="2.700" fill="#3b2f4a"/><path d="M32 46.500v2M32 48.500q-3 3-6 .8M32 48.500q3 3 6 .8" stroke="#3b2f4a" stroke-width="1.600" fill="none" stroke-linecap="round"/>
+${blush(46)}`;
+  }
+};
+function avSVG(a, g, px) {
+  const f = FACES[a] || FACES.cat;
+  const acc = "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" ${px ? `width="${px}" height="${px}"` : ""}>${f()}${acc}</svg>`;
+}
+function avEl(a, g, px, ring) {
+  const e = document.createElement("span");
+  e.className = "av" + (ring ? " avring" : "");
+  if (px) { e.style.width = px + "px"; e.style.height = px + "px"; }
+  if (ring) e.style.setProperty("--rc", ring);
+  e.innerHTML = avSVG(a, g);
+  return e;
+}
+const AVIMG = {};
+function avImg(a, g) {
+  const k = a + g;
+  if (!AVIMG[k]) { const im = new Image(); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(avSVG(a, g, 128)); AVIMG[k] = im; }
+  return AVIMG[k];
+}
+
+/* ============ محرك المتاهة ============ */
+const NB = 1, EB = 2, SB = 4, WB = 8;
+const DIRS = { u: [0, -1, NB, SB], r: [1, 0, EB, WB], d: [0, 1, SB, NB], l: [-1, 0, WB, EB] };
+
+function genMaze(W, Hh, seed) {
+  const rnd = mulberry32(seed), walls = new Uint8Array(W * Hh).fill(15), seen = new Uint8Array(W * Hh), st = [0];
+  seen[0] = 1;
+  const D = Object.values(DIRS);
+  while (st.length) {
+    const c = st[st.length - 1], x = c % W, y = (c / W) | 0, opts = [];
+    for (const [dx, dy, a, b] of D) {
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && ny >= 0 && nx < W && ny < Hh && !seen[ny * W + nx]) opts.push([nx, ny, a, b]);
+    }
+    if (!opts.length) { st.pop(); continue; }
+    const [nx, ny, a, b] = opts[(rnd() * opts.length) | 0], n = ny * W + nx;
+    walls[c] &= ~a; walls[n] &= ~b; seen[n] = 1; st.push(n);
+  }
+  return walls;
+}
+function solve(walls, W, Hh) {
+  const N = W * Hh, par = new Int32Array(N).fill(-2), q = [0]; par[0] = -1;
+  for (let qi = 0; qi < q.length; qi++) {
+    const c = q[qi]; if (c === N - 1) break;
+    const x = c % W, y = (c / W) | 0;
+    for (const [dx, dy, a] of Object.values(DIRS)) {
+      if (walls[c] & a) continue;
+      const n = (y + dy) * W + x + dx;
+      if (par[n] === -2) { par[n] = c; q.push(n); }
+    }
+  }
+  const path = []; for (let c = N - 1; c !== -1; c = par[c]) path.push(c);
+  return path.reverse();
+}
+function levelSize(i) { return 8 + Math.round(i * 0.65); }   // 8 → 15
+
+function buildMaze(i) {
+  const S = levelSize(i); let best = null;
+  for (let t = 0; t < 10; t++) {
+    const walls = genMaze(S, S, i * 7919 + 13 + t * 101), path = solve(walls, S, S);
+    if (!best || path.length > best.path.length) best = { walls, path };
+  }
+  const { walls, path } = best, L = path.length, rnd = mulberry32(i * 31 + 5);
+  const K = Math.max(3, Math.min(QPL, Math.floor((L - 3) / 2.4)));
+  const idx = new Set();
+  for (let k = 0; k < K; k++) idx.add(Math.round(2 + (L - 5) * (k + .5) / K));
+  const gates = new Map(); let gi = 0;
+  [...idx].sort((a, b) => a - b).forEach(p => gates.set(path[p], { n: ++gi, q: null, open: false, cell: path[p] }));
+  const onPath = new Set(path), dead = [];
+  for (let c = 1; c < S * S - 1; c++) {
+    const w = walls[c]; const bits = (w & 1) + ((w >> 1) & 1) + ((w >> 2) & 1) + ((w >> 3) & 1);
+    if (bits === 3 && !onPath.has(c)) dead.push(c);
+  }
+  const gems = new Set(shuffle(dead, rnd).slice(0, 6));
+  return { W: S, H: S, walls, path, gates, gems, exit: S * S - 1 };
+}
+
+/* ============ الحالة ============ */
+const G = { screen: "home", active: false };
+const GATE_COL = ["#ff5d73", "#ff9f1c", "#ffd23f", "#7bd389", "#2ec4b6", "#4cc9f0", "#8f94fb", "#c77dff", "#ff6fb5", "#9be15d"];
+function shade(hex, a) {   // a>0 يفتّح، a<0 يغمّق
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const t = a < 0 ? 0 : 255, k = Math.abs(a);
+  r = Math.round(r + (t - r) * k); g = Math.round(g + (t - g) * k); b = Math.round(b + (t - b) * k);
+  return "#" + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+}
+const cv = $("#cv"), ctx = cv.getContext("2d");
+let dpr = 1;
+
+function layoutCanvas() {
+  if (!G.maze) return;
+  const wrap = cv.parentElement, W = G.maze.W;
+  const availW = Math.min(wrap.clientWidth || 600, 760);
+  const availH = Math.max(280, window.innerHeight * (matchMedia("(pointer:coarse),(max-width:760px)").matches ? 0.5 : 0.7));
+  const cs = Math.max(18, Math.floor(Math.min(availW / W, availH / G.maze.H)));
+  G.cs = cs; dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = cs * W * dpr; cv.height = cs * G.maze.H * dpr;
+  cv.style.width = cs * W + "px"; cv.style.height = cs * G.maze.H + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  buildWallLayer();
+}
+function buildWallLayer() {
+  const m = G.maze, cs = G.cs, off = document.createElement("canvas");
+  off.width = cs * m.W * dpr; off.height = cs * m.H * dpr;
+  const c = off.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // أرضية فاتحة مبهجة
+  for (let y = 0; y < m.H; y++) for (let x = 0; x < m.W; x++) {
+    c.fillStyle = (x + y) % 2 ? "#fff3d9" : "#fffaf0"; c.fillRect(x * cs, y * cs, cs, cs);
+  }
+  c.lineCap = "round"; c.strokeStyle = "#8e6bd8"; c.lineWidth = Math.max(3, cs * .12);
+  c.beginPath();
+  for (let y = 0; y < m.H; y++) for (let x = 0; x < m.W; x++) {
+    const w = m.walls[y * m.W + x], X = x * cs, Y = y * cs;
+    if (w & NB) { c.moveTo(X, Y); c.lineTo(X + cs, Y); }
+    if (w & WB) { c.moveTo(X, Y); c.lineTo(X, Y + cs); }
+    if (y === m.H - 1 && (w & SB)) { c.moveTo(X, Y + cs); c.lineTo(X + cs, Y + cs); }
+    if (x === m.W - 1 && (w & EB)) { c.moveTo(X + cs, Y); c.lineTo(X + cs, Y + cs); }
+  }
+  c.stroke();
+  G.wallLayer = off;
+}
+
+function drawLock(c, cx, cy, s, color) {
+  c.save(); c.translate(cx, cy);
+  c.strokeStyle = color; c.lineWidth = Math.max(1.8, s * .13); c.lineCap = "round";
+  c.beginPath(); c.arc(0, -s * .12, s * .26, Math.PI, 0); c.stroke();
+  c.fillStyle = color; c.beginPath(); c.roundRect(-s * .36, -s * .08, s * .72, s * .5, s * .1); c.fill();
+  c.fillStyle = "#6b3fc2"; c.beginPath(); c.arc(0, s * .15, s * .07, 0, 7); c.fill();
+  c.restore();
+}
+function starPath(c, x, y, R, r) {
+  c.beginPath();
+  for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r : R; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  c.closePath();
+}
+const GEM_COL = ["#4cc9f0", "#ff6fb5", "#9be15d", "#c77dff", "#ffd23f", "#ff8e5e"];
+function draw(t) {
+  if (!G.maze) return;
+  const m = G.maze, cs = G.cs, W = m.W;
+  ctx.clearRect(0, 0, cs * W, cs * m.H);
+  ctx.drawImage(G.wallLayer, 0, 0, cs * W, cs * m.H);
+  const cc = c => [(c % W + .5) * cs, ((c / W | 0) + .5) * cs];
+  // الأثر
+  if (G.trail.length > 1) {
+    ctx.strokeStyle = "rgba(255,159,28,.28)"; ctx.lineWidth = cs * .24; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); G.trail.forEach((c, k) => { const [x, y] = cc(c); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+  }
+  // البداية
+  { const [x, y] = cc(0); ctx.strokeStyle = "rgba(255,111,181,.8)"; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(x, y, cs * .4, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+  // المخرج: نجمة ذهبية
+  { const [x, y] = cc(m.exit), p = (Math.sin(t / 380) + 1) / 2;
+    ctx.save(); ctx.shadowColor = "rgba(255,183,3,.9)"; ctx.shadowBlur = cs * (.25 + p * .25);
+    starPath(ctx, x, y, cs * (.36 + p * .04), cs * .16); ctx.fillStyle = "#ffcf33"; ctx.fill();
+    ctx.shadowBlur = 0; ctx.lineWidth = 2; ctx.strokeStyle = "#f08c00"; ctx.stroke(); ctx.restore(); }
+  // الجواهر
+  m.gems.forEach(c => {
+    if (G.gemsTaken.has(c)) return;
+    const [x, y] = cc(c), b = Math.sin(t / 420 + c) * cs * .04, col = GEM_COL[c % GEM_COL.length];
+    ctx.save(); ctx.translate(x, y + b); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = col; ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.shadowColor = col; ctx.shadowBlur = cs * .25;
+    const s = cs * .17; ctx.beginPath(); ctx.roundRect(-s, -s, s * 2, s * 2, s * .3); ctx.fill(); ctx.shadowBlur = 0; ctx.stroke(); ctx.restore();
+  });
+  // البوابات: لكل بوابة لون
+  m.gates.forEach(g => {
+    const [x, y] = cc(g.cell), s = cs * .78, col = GATE_COL[(g.n - 1) % GATE_COL.length];
+    if (g.open) { ctx.save(); ctx.strokeStyle = col; ctx.globalAlpha = .55; ctx.lineWidth = 2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.roundRect(x - s / 2, y - s / 2, s, s, cs * .18); ctx.stroke(); ctx.restore(); return; }
+    const pulse = .92 + .08 * Math.sin(t / 300 + g.n);
+    ctx.save(); ctx.globalAlpha = pulse;
+    const gr = ctx.createLinearGradient(x, y - s / 2, x, y + s / 2); gr.addColorStop(0, shade(col, .35)); gr.addColorStop(1, col);
+    ctx.fillStyle = gr; ctx.shadowColor = shade(col, -.1); ctx.shadowBlur = cs * .28;
+    ctx.beginPath(); ctx.roundRect(x - s / 2, y - s / 2, s, s, cs * .2); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.lineWidth = Math.max(2, cs * .06); ctx.strokeStyle = shade(col, -.28); ctx.stroke();
+    drawLock(ctx, x, y - cs * .04, cs * .5, "#fff");
+    ctx.restore();
+    if (cs >= 26) { ctx.fillStyle = shade(col, -.55); ctx.font = `800 ${Math.round(cs * .2)}px Baloo Bhaijaan 2, Cairo, sans-serif`; ctx.textAlign = "center"; ctx.fillText(g.n, x, y + s / 2 - cs * .06); }
+  });
+  // اللاعب: الحيوان المختار
+  { const pl = G.prof.players[G.pi], bob = G.moving ? Math.sin(t / 70) * cs * .03 : Math.sin(t / 400) * cs * .015;
+    const px = (G.fx + .5) * cs, py = (G.fy + .5) * cs + bob, r = cs * .42, rc = PCOL[G.pi] || PCOL[0];
+    ctx.save(); ctx.shadowColor = rc; ctx.shadowBlur = cs * .35; ctx.fillStyle = "#fff";
+    ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill(); ctx.restore();
+    ctx.lineWidth = Math.max(2, cs * .07); ctx.strokeStyle = rc; ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.stroke();
+    const im = avImg(pl.a || "cat", pl.g || "f"), d = r * 2 * .98;
+    if (im.complete && im.naturalWidth) ctx.drawImage(im, px - d / 2, py - d / 2, d, d); }
+}
+let lastT = 0;
+function loop(t) {
+  requestAnimationFrame(loop);
+  if (G.screen !== "play" || !G.maze) { lastT = t; return; }
+  const dt = Math.min(.05, (t - lastT) / 1000); lastT = t;
+  const tx = G.x, ty = G.y, sp = 8.5 * dt;
+  const dx = tx - G.fx, dy = ty - G.fy, d = Math.hypot(dx, dy);
+  if (d > .001) { const k = Math.min(1, sp / d); G.fx += dx * k; G.fy += dy * k; G.moving = true; }
+  else { G.fx = tx; G.fy = ty; if (G.moving) { G.moving = false; onArrive(); } }
+  draw(t);
+}
+requestAnimationFrame(loop);
+
+/* ============ الحركة ============ */
+function tryMove(dir) {
+  if (!G.active || G.modal || G.over) return;
+  if (G.x !== G.fx || G.y !== G.fy) { G.next = dir; return; }
+  const m = G.maze, [dx, dy, bit] = DIRS[dir], c = G.y * m.W + G.x;
+  if (m.walls[c] & bit) return;
+  const nx = G.x + dx, ny = G.y + dy, n = ny * m.W + nx, g = m.gates.get(n);
+  if (g && !g.open) { sfx.gate(); askGate(g); return; }
+  G.x = nx; G.y = ny; G.trail.push(n);
+}
+function onArrive() {
+  const m = G.maze, c = G.y * m.W + G.x;
+  if (m.gems.has(c) && !G.gemsTaken.has(c)) {
+    G.gemsTaken.add(c); G.parts.gems += GEM_POINTS; G.score += GEM_POINTS; sfx.gem(); updateHud();
+  }
+  if (c === m.exit) finishLevel(true);
+}
+
+/* ============ المنطق: الأسئلة والمراحل ============ */
+const PCOL = ["#ff6fb5", "#4cc9f0", "#7bd389"];
+const REF_RE = /\b(both|all of|none of|a and b|b and c|a and c|a, b|b, c|a & b)\b|\bboth\b/i;
+let QTIMER = 0;
+
+function prepQuestion(q) {
+  if (q.t === "tf") return { t: "tf", q: q.q, a: q.a ? 1 : 0, opts: ["T", "F"] };
+  const idx = q.o.map((_, i) => i);
+  const ref = q.o.some(o => REF_RE.test(o)) || q.shuffle === false;
+  const order = ref ? idx : shuffle(idx);
+  return { t: "mcq", q: q.q, opts: order.map(i => q.o[i]), a: order.indexOf(q.a) };
+}
+function pickQuestions(level, seed) {
+  return shuffle(BANK[level].q, mulberry32(seed * 7 + level * 977 + 3));
+}
+
+/* ----- شاشات ----- */
+function show(name) {
+  G.screen = name;
+  ["home", "map", "play", "result"].forEach(s => $("#s-" + s).classList.toggle("hidden", s !== name));
+  window.scrollTo(0, 0);
+  if (name === "play") requestAnimationFrame(layoutCanvas);
+}
+function showMsg(title, body, acts, big) {
+  $("#msg-title").textContent = title; $("#msg-title").style.fontSize = big ? "" : "20px";
+  $("#msg-body").textContent = body || "";
+  const box = $("#msg-acts"); box.textContent = "";
+  acts.forEach(a => box.append(h("button", { class: "btn " + (a.cls || "primary"), text: a.text, onclick: () => { hideMsg(); a.fn && a.fn(); } })));
+  $("#m-msg").classList.remove("hidden"); G.msg = true;
+  const f = box.querySelector("button"); f && f.focus();
+}
+function hideMsg() { $("#m-msg").classList.add("hidden"); G.msg = false; }
+
+/* ----- الصفحة الرئيسية ----- */
+const S = { mode: "solo", pl: LS.get("k4.pl", null) };
+if (!S.pl || S.pl.length !== 3) S.pl = [{ name: "", g: "f", a: "cat" }, { name: "", g: "m", a: "lion" }, { name: "", g: "f", a: "panda" }];
+const savePl = () => LS.set("k4.pl", S.pl);
+function renderNames() {
+  const box = $("#names"); box.textContent = "";
+  const n = S.mode === "solo" ? 1 : 3;
+  for (let i = 0; i < n; i++) {
+    const P = S.pl[i];
+    const inp = h("input", { type: "text", maxlength: "18", autocomplete: "off", placeholder: n === 1 ? "اكتب اسمك" : "اسم اللاعب " + (i + 1), value: P.name || "", id: "nm" + i });
+    inp.addEventListener("input", () => { P.name = inp.value; savePl(); if (i === 0) renderBoard(); });
+    const dot = h("i", { class: "dot" }); dot.style.background = PCOL[i];
+    const an = h("div", { class: "animals", role: "group", "aria-label": "اختر حيوانك" });
+    ANIMALS.forEach(A => an.append(h("button", { class: "abtn", "aria-pressed": String(P.a === A.k), "aria-label": A.ar, title: A.ar, onclick: () => { P.a = A.k; savePl(); renderNames(); } }, avEl(A.k, P.g))));
+    box.append(h("div", { class: "pcard" },
+      h("div", { class: "field" }, h("label", { class: "plabel", for: "nm" + i }, n === 3 ? dot : null, n === 1 ? "اسمك" : "اللاعب " + (i + 1)), inp), an));
+  }
+  $("#home-note").textContent = S.mode === "solo"
+    ? "تقدمك في المراحل يُحفظ على هذا الجهاز، وتقدر تكمل بعدين بنفس الاسم."
+    : "اللاعبون الثلاثة يلعبون نفس المتاهة ونفس الأسئلة بالتناوب، ويُفتح المستوى التالي إذا أنهاه أحدهم.";
+}
+function setMode(m) {
+  S.mode = m;
+  $("#m-solo").setAttribute("aria-pressed", String(m === "solo"));
+  $("#m-trio").setAttribute("aria-pressed", String(m === "trio"));
+  renderNames(); renderBoard();
+}
+function myId() { return S.mode === "solo" && (S.pl[0].name || "").trim() ? slug(S.pl[0].name) : ""; }
+function challengeTarget() {
+  const me = myId(), l = Board.last();
+  if (l && l.id !== me && l.total >= 0) return { rec: l, kind: "last" };
+  const top = Board.list().find(r => r.id !== me);
+  return top ? { rec: top, kind: "top" } : null;
+}
+function renderBoard() {
+  const st = Board.status(), b = $("#board-badge");
+  b.className = "chip " + st.cls; b.textContent = st.text; b.classList.remove("hidden");
+  $("#lb-src").textContent = st.cls === "ok" ? "مشتركة" : "على جهازك";
+  const list = Board.list().slice(0, 8), tb = $("#lb tbody"), me = myId();
+  tb.textContent = "";
+  list.forEach((r, i) => {
+    const tr = h("tr", { class: r.id === me ? "me" : "" },
+      h("td", { class: "rk" }, h("span", { class: "rank" + (i < 3 ? " r" + (i + 1) : ""), text: String(i + 1) })),
+      h("td", {}, h("div", { class: "nm" }, avEl(r.a || "cat", r.g || "f"), h("span", { text: r.name }))),
+      h("td", { class: "mono", text: (r.done || 0) + "/12" }), h("td", { class: "num", text: String(r.total || 0) }));
+    tb.append(tr);
+  });
+  $("#lb-empty").classList.toggle("hidden", list.length > 0);
+  const ch = $("#challenge");
+  const t = S.mode === "solo" ? challengeTarget() : null;
+  if (!t) { ch.classList.add("hidden"); return; }
+  ch.classList.remove("hidden"); ch.textContent = "";
+  const r = t.rec;
+  ch.append(
+    avEl(r.a || "cat", r.g || "f", 52, "#ffbf69"),
+    h("div", { class: "big mono", text: String(r.total || 0) }),
+    h("div", {},
+      h("div", { style: "font-weight:700", text: t.kind === "last" ? `آخر واحد لعب: ${r.name}` : `صاحب أعلى نتيجة: ${r.name}` }),
+      h("div", { class: "muted", style: "font-size:13.5px", text: `أنهى ${r.done || 0} من 12 مرحلة${r.correct ? " · " + r.correct + " إجابة صحيحة" : ""} · ${ago(r.updatedAt || Date.now())}. تقدر تسبقه؟` })));
+}
+function startGame() {
+  const n = S.mode === "solo" ? 1 : 3, names = [];
+  for (let i = 0; i < n; i++) {
+    const v = (S.pl[i].name || "").trim().slice(0, 18);
+    if (!v) { toast(n === 1 ? "اكتب اسمك الأول" : "اكتب أسماء اللاعبين الثلاثة"); const el = $("#nm" + i); el && el.focus(); return; }
+    names.push(v);
+  }
+  if (new Set(names.map(slug)).size !== names.length) { toast("الأسماء لازم تكون مختلفة"); return; }
+  const key = S.mode === "solo" ? "k4.solo." + slug(names[0]) : "k4.trio." + names.map(slug).sort().join("+");
+  let p = LS.get(key, null);
+  const byName = n => (p && p.players.find(x => slug(x.name) === slug(n))) || null;
+  if (!p || p.players.length !== n || names.some(x => !byName(x))) {
+    p = { mode: S.mode, players: names.map((nm, i) => ({ name: nm, a: S.pl[i].a, g: S.pl[i].g, levelScores: Array(NLEVELS).fill(0), stars: Array(NLEVELS).fill(0) })), unlocked: 0, done: [] };
+  } else p.players = names.map(byName);
+  p.players.forEach((x, i) => { x.a = S.pl[i].a; x.g = S.pl[i].g; });
+  G.prof = p; G.profKey = key;
+  openMap();
+}
+function saveProf() { LS.set(G.profKey, G.prof); }
+
+/* ----- الخريطة ----- */
+function openMap() {
+  show("map"); G.maze = null;
+  const p = G.prof, pl = $("#map-players"); pl.textContent = "";
+  p.players.forEach((x, i) => {
+    pl.append(h("span", { class: "chip", style: "padding:3px 14px 3px 10px" }, avEl(x.a, x.g, 30, PCOL[i]), " " + x.name + " · ", h("b", { class: "mono", text: String(sum(x.levelScores)) })));
+  });
+  renderMapUnits();
+}
+const NS = "http://www.w3.org/2000/svg";
+function sv(tag, attrs, ...kids) {
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) { if (k.startsWith("on")) e.addEventListener(k.slice(2), attrs[k]); else if (attrs[k] != null) e.setAttribute(k, attrs[k]); }
+  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+}
+function wrapWords(t, n) {
+  const out = []; let cur = "";
+  t.split(" ").forEach(w => { if ((cur + " " + w).trim().length > n && cur) { out.push(cur); cur = w; } else cur = (cur + " " + w).trim(); });
+  if (cur) out.push(cur); return out.slice(0, 3);
+}
+const LVL_COL = ["#ff5d73", "#ff9f1c", "#ffd23f", "#7bd389", "#2ec4b6", "#4cc9f0", "#8f94fb", "#c77dff", "#ff6fb5", "#9be15d", "#ff8e5e", "#5aa9ff"];
+function gatePos(k, narrow) {
+  if (narrow) return [210, 130 + k * 300];
+  const row = k < 3 ? 0 : 1, col = k % 3;
+  return [row === 0 ? 800 - col * 300 : 200 + col * 300, row === 0 ? 150 : 500];
+}
+function renderMapUnits() {
+  if (G.screen !== "map") return;
+  const p = G.prof, box = $("#map-units"), narrow = window.innerWidth < 700;
+  box.textContent = "";
+  const TXT = "#3a2e5c", FONT = "Baloo Bhaijaan 2, Cairo, sans-serif";
+  for (let u = 0; u < 2; u++) {
+    const W = narrow ? 400 : 1000, Hh = narrow ? 6 * 300 + 20 : 730;
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "group", "aria-label": UNITS[u], style: "width:100%;height:auto;display:block" });
+    svg.append(sv("defs", null,
+      sv("linearGradient", { id: "bg" + u, x1: "0", y1: "0", x2: "0", y2: "1" }, sv("stop", { offset: "0", "stop-color": u ? "#ffeaf4" : "#e6f6ff" }), sv("stop", { offset: "1", "stop-color": u ? "#fff4d6" : "#f0ffe6" }))));
+    svg.append(sv("rect", { x: 6, y: 6, width: W - 12, height: Hh - 12, rx: 30, fill: `url(#bg${u})`, stroke: "#cbb8ee", "stroke-width": 4 }));
+    // زينة: غيوم ونجوم ونقاط
+    const deco = [[90, 70, 38], [W - 120, 60, 30], [W / 2, Hh - 60, 26], [70, Hh - 90, 32], [W - 70, Hh - 110, 36]];
+    deco.forEach(([x, y, r]) => svg.append(sv("g", { opacity: ".7" }, sv("ellipse", { cx: x, cy: y, rx: r * 1.5, ry: r * .6, fill: "#fff" }), sv("circle", { cx: x - r * .5, cy: y - r * .3, r: r * .55, fill: "#fff" }), sv("circle", { cx: x + r * .35, cy: y - r * .4, r: r * .65, fill: "#fff" }))));
+    for (let k = 0; k < 22; k++) { const rx = (k * 137) % (W - 80) + 40, ry = (k * 211) % (Hh - 80) + 40; svg.append(sv("circle", { cx: rx, cy: ry, r: 3 + (k % 3), fill: LVL_COL[(k + u * 5) % 12], opacity: ".28" })); }
+    const pts = [0, 1, 2, 3, 4, 5].map(k => gatePos(k, narrow));
+    // الطريق
+    for (let k = 0; k < 5; k++) {
+      const [x1, y1] = pts[k], [x2, y2] = pts[k + 1]; let d;
+      if (!narrow && k === 2) d = `M${x1 - 52} ${y1 + 10} C${x1 - 190} ${y1 + 10} ${x2 - 190} ${y2 + 10} ${x2 - 52} ${y2 + 10}`;
+      else if (narrow) d = `M${x1 - 52} ${y1 + 10} C40 ${y1 + 10} 40 ${y2 + 10} ${x2 - 52} ${y2 + 10}`;
+      else d = `M${x1 + (x2 > x1 ? 52 : -52)} ${y1 + 10} C${(x1 + x2) / 2} ${y1 + 80} ${(x1 + x2) / 2} ${y2 - 60} ${x2 + (x2 > x1 ? -52 : 52)} ${y2 + 10}`;
+      const i = u * 6 + k, done = i < p.unlocked;
+      svg.append(sv("path", { d, fill: "none", stroke: done ? LVL_COL[i] : "#cbb8ee", "stroke-opacity": done ? "1" : ".7", "stroke-width": done ? 9 : 6, "stroke-linecap": "round", "stroke-dasharray": done ? "" : "2 14" }));
+    }
+    for (let k = 0; k < 6; k++) {
+      const i = u * 6 + k, locked = i > p.unlocked, cur = i === p.unlocked, [cx, cy] = pts[k];
+      const col = LVL_COL[i], dark = shade(col, -.32), light = shade(col, .4);
+      const bestStars = Math.max(0, ...p.players.map(x => x.stars[i] || 0));
+      const bestScore = Math.max(0, ...p.players.map(x => x.levelScores[i] || 0));
+      const go = () => { if (locked) { toast("خلّص المرحلة اللي قبلها الأول"); return; } beginLevel(i); };
+      const glow = cur ? `drop-shadow(0 0 12px ${col})` : "";
+      const g = sv("g", { transform: `translate(${cx} ${cy})`, tabindex: "0", role: "button", "aria-label": `المرحلة ${i + 1}: ${BANK[i].title}${locked ? " (مغلقة)" : ""}`, style: `cursor:${locked ? "not-allowed" : "pointer"};outline:none${glow ? ";filter:" + glow : ""}`, onclick: go, onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } } });
+      g.addEventListener("focus", () => g.style.filter = "drop-shadow(0 0 10px #8e6bd8)");
+      g.addEventListener("blur", () => g.style.filter = glow);
+      g.append(sv("rect", { x: -150, y: -95, width: 300, height: 235, fill: "transparent" }));
+      const body = "M-52 48 V-22 A52 52 0 0 1 52 -22 V48 Z", inner = "M-37 48 V-22 A37 37 0 0 1 37 -22 V48 Z";
+      const bc = locked ? "#d9d0ee" : col, bs = locked ? "#b9aedb" : dark;
+      g.append(sv("path", { d: body, fill: bc, stroke: bs, "stroke-width": 4 }));
+      g.append(sv("path", { d: "M-44 40 V-20 A44 44 0 0 1 -10 -58", fill: "none", stroke: locked ? "#ece6fa" : light, "stroke-width": 5, "stroke-linecap": "round", opacity: ".9" }));
+      g.append(sv("path", { d: inner, fill: locked ? "#f4effc" : "#fffdf4", stroke: bs, "stroke-width": 2.5 }));
+      if (locked) {
+        for (let x = -24; x <= 24; x += 12) g.append(sv("line", { x1: x, y1: -34, x2: x, y2: 48, stroke: "#b9aedb", "stroke-width": 3.5 }));
+        g.append(sv("rect", { x: -15, y: 6, width: 30, height: 24, rx: 6, fill: "#9b8cc4", stroke: "#7a6aa8", "stroke-width": 2 }));
+        g.append(sv("path", { d: "M-8 6 V-1 A8 8 0 0 1 8 -1 V6", fill: "none", stroke: "#7a6aa8", "stroke-width": 4, "stroke-linecap": "round" }));
+        g.append(sv("circle", { cx: 0, cy: 18, r: 3, fill: "#fff" }));
+      } else {
+        g.append(sv("path", { d: "M-37 48 L-20 32 V-20 L-37 -22 Z", fill: col, opacity: ".8" }));
+        g.append(sv("path", { d: "M37 48 L20 32 V-20 L37 -22 Z", fill: col, opacity: ".8" }));
+        g.append(sv("circle", { cx: 0, cy: 10, r: 14, fill: light, opacity: ".7" }));
+        g.append(sv("path", { d: "M0 -2 l4.200 8.500 9.400 1.300 -6.800 6.600 1.600 9.300 -8.400 -4.400 -8.400 4.400 1.600 -9.300 -6.800 -6.600 9.400 -1.300z", fill: "#ffcf33", stroke: "#f08c00", "stroke-width": 1.500 }));
+      }
+      g.append(sv("rect", { x: -60, y: 46, width: 120, height: 11, rx: 5, fill: bs }));
+      g.append(sv("circle", { cx: 0, cy: -88, r: 22, fill: locked ? "#d9d0ee" : col, stroke: locked ? "#b9aedb" : dark, "stroke-width": 3 }));
+      g.append(sv("text", { x: 0, y: -79, "text-anchor": "middle", "font-family": FONT, "font-size": 27, "font-weight": 800, fill: locked ? "#7a6aa8" : shade(col, -.6) }, String(i + 1)));
+      const lines = wrapWords(BANK[i].title, narrow ? 26 : 24);
+      lines.forEach((ln, li) => g.append(sv("text", { x: 0, y: 82 + li * 21, "text-anchor": "middle", direction: "ltr", "font-family": FONT, "font-size": 16.5, "font-weight": 700, fill: locked ? "#9a8fbd" : TXT }, ln)));
+      const sy = 82 + lines.length * 21 + 6;
+      if (!locked) {
+        const st = sv("text", { x: 0, y: sy + 16, "text-anchor": "middle", "font-size": 22, "letter-spacing": 3 });
+        st.append(sv("tspan", { fill: "#ffb703" }, "★".repeat(bestStars)), sv("tspan", { fill: "#e0d6f5" }, "★".repeat(3 - bestStars)));
+        g.append(st);
+        if (bestScore) g.append(sv("text", { x: 0, y: sy + 40, "text-anchor": "middle", "font-family": FONT, "font-size": 15, "font-weight": 700, fill: "#7a6d9c" }, String(bestScore)));
+      }
+      svg.append(g);
+    }
+    box.append(h("div", { class: "unit" }, h("h3", { class: "ltr", text: UNITS[u] }), h("div", { style: "margin-top:10px" }, svg)));
+  }
+}
+
+/* ----- بدء مرحلة ----- */
+function beginLevel(i) {
+  G.level = i;
+  G.attempt = (G.attempt || 0) + 1;
+  G.seed = Date.now() % 100000;
+  if (G.prof.mode === "trio") {
+    G.round = { level: i, i: 0, res: [] };
+    passTo(0);
+  } else startRun(i, 0);
+}
+function passTo(pi) {
+  const nm = G.prof.players[pi].name;
+  showMsg("دور " + nm, `المرحلة ${G.level + 1} · اديه الجهاز يا ${nm}`, [{ text: "جاهز", fn: () => startRun(G.level, pi) }], true);
+}
+function startRun(level, pi) {
+  const m = buildMaze(level);
+  G.maze = m; G.pi = pi; G.level = level;
+  const list = pickQuestions(level, G.seed);
+  G.qlist = list;
+  let ptr = 0; m.gates.forEach(g => { g.q = list[ptr++ % list.length]; }); G.ptr = ptr;
+  G.x = G.y = 0; G.fx = G.fy = 0; G.next = null; G.moving = false;
+  G.trail = [0]; G.gemsTaken = new Set();
+  G.hearts = HEARTS; G.score = 0; G.streak = 0; G.hintUsed = false; G.over = false; G.modal = false;
+  G.parts = { q: 0, gems: 0 }; G.answered = 0; G.correct = 0; G.t0 = Date.now(); G.opened = 0; G.active = true;
+  show("play");
+  const pl = G.prof.players[pi];
+  $("#h-level").textContent = `المرحلة ${level + 1}`; const hp = $("#h-player"); hp.textContent = ""; hp.append(avEl(pl.a, pl.g, 26, PCOL[pi]), " " + pl.name);
+  setupGhost(); updateHud(); layoutCanvas();
+}
+function setupGhost() {
+  const el = $("#h-ghost"); G.ghost = null; el.classList.add("hidden");
+  if (G.prof.mode !== "solo") return;
+  const t = challengeTarget();
+  if (t && t.rec.levelScores) { G.ghost = t.rec; }
+  if (G.ghost) el.classList.remove("hidden");
+}
+function updateHud() {
+  const m = G.maze; let open = 0; m.gates.forEach(g => { if (g.open) open++; });
+  $("#h-gates").textContent = open + "/" + m.gates.size;
+  $("#h-score").textContent = Math.max(0, G.score);
+  const hb = $("#h-hearts"); hb.innerHTML = "";
+  for (let i = 0; i < HEARTS; i++) hb.insertAdjacentHTML("beforeend", HEART.replace("FILL", i < G.hearts ? "#ff6b6b" : "none"));
+  if (G.ghost) {
+    const mine = sum(G.prof.players[G.pi].levelScores.map((v, i) => i < G.level ? v : 0)) + Math.max(0, G.score);
+    const gh = sum((G.ghost.levelScores || []).slice(0, G.level + 1));
+    const d = mine - gh, el = $("#h-ghost");
+    el.className = "chip ghost " + (d >= 0 ? "ahead" : "behind");
+    el.textContent = d >= 0 ? `أمام ${G.ghost.name} بـ ${d}` : `خلف ${G.ghost.name} بـ ${-d}`;
+  }
+}
+
+/* ----- سؤال البوابة ----- */
+function askGate(g) {
+  G.modal = true; G.next = null; G.gate = g;
+  const q = prepQuestion(g.q); g.pq = q; G.locked = false;
+  $("#q-gate").textContent = g.n + "/" + G.maze.gates.size;
+  { const gc = GATE_COL[(g.n - 1) % GATE_COL.length]; $("#q-sheet").style.setProperty("--gc", gc); $("#q-gdot").style.setProperty("--gc", gc); }
+  $("#q-lesson").textContent = "L" + (G.level + 1) + " · " + BANK[G.level].title;
+  $("#q-text").textContent = q.q; $("#q-fb").textContent = ""; $("#q-fb").className = "fb";
+  $("#q-next").classList.add("hidden");
+  const hint = $("#q-hint"); hint.classList.toggle("hidden", q.t !== "mcq"); hint.disabled = G.hintUsed;
+  const box = $("#q-opts"); box.textContent = "";
+  if (q.t === "tf") {
+    box.className = "tf";
+    [["True", "✓", 1], ["False", "✗", 0]].forEach(([lab, mark, v], i) => {
+      box.append(h("button", { class: "opt", "data-i": String(i), onclick: () => answer(i) }, h("span", { class: "ltr", text: mark + " " + lab }), h("small", { text: i === 0 ? "T" : "F" })));
+    });
+    q.map = [1, 0]; // الزر 0 = صحيحة
+  } else {
+    box.className = "opts";
+    q.opts.forEach((o, i) => box.append(h("button", { class: "opt", "data-i": String(i), onclick: () => answer(i) },
+      h("span", { class: "k", text: "ABCD"[i] }), h("span", { class: "ltr", text: o }))));
+  }
+  $("#m-q").classList.remove("hidden");
+  G.qStart = performance.now(); clearInterval(QTIMER);
+  const bar = $("#q-bar"), sec = $("#q-sec");
+  bar.style.transform = "scaleX(1)"; sec.textContent = Q_SECONDS;
+  QTIMER = setInterval(() => {
+    const left = Q_SECONDS - (performance.now() - G.qStart) / 1000;
+    bar.style.transform = "scaleX(" + Math.max(0, left / Q_SECONDS) + ")"; sec.textContent = Math.max(0, Math.ceil(left));
+    if (left <= 0) { clearInterval(QTIMER); answer(-1); }
+  }, 100);
+}
+function answer(i) {
+  if (G.locked) return; G.locked = true; clearInterval(QTIMER);
+  const g = G.gate, q = g.pq, left = Math.max(0, Q_SECONDS - (performance.now() - G.qStart) / 1000);
+  const btns = [...document.querySelectorAll("#q-opts .opt")];
+  const right = q.t === "tf" ? (q.a === 1 ? 0 : 1) : q.a;
+  const ok = i === right; G.answered++;
+  btns.forEach(b => b.disabled = true);
+  btns[right].classList.add("good"); if (i >= 0 && !ok) btns[i].classList.add("bad");
+  const fb = $("#q-fb");
+  if (ok) {
+    G.correct++; G.streak++;
+    const tb = Math.round(50 * left / Q_SECONDS), sb = Math.min(G.streak - 1, 5) * 10, pts = 100 + tb + sb;
+    G.score += pts; G.parts.q += pts; g.open = true; G.opened++;
+    fb.className = "fb g"; fb.textContent = `برافو! إجابة صحيحة  +${pts}` + (sb ? `  (سلسلة ×${G.streak})` : "");
+    sfx.ok();
+  } else {
+    G.streak = 0; G.hearts--; g.q = G.qlist[G.ptr++ % G.qlist.length];
+    fb.className = "fb b"; fb.textContent = i < 0 ? "انتهى الوقت!" : "إجابة غلط، حاول تاني";
+    if (G.hearts <= 0) fb.textContent += " · خلصت قلوبك";
+    sfx.bad();
+  }
+  updateHud();
+  const nx = $("#q-next"); nx.classList.remove("hidden"); nx.textContent = G.hearts <= 0 ? "إنهاء" : "متابعة"; nx.focus();
+  G.autoClose = ok ? setTimeout(closeQ, 950) : 0;
+}
+function closeQ() {
+  clearTimeout(G.autoClose); if (!G.modal) return;
+  $("#m-q").classList.add("hidden"); G.modal = false; clearInterval(QTIMER);
+  if (G.hearts <= 0) finishLevel(false);
+}
+function useHint() {
+  if (G.hintUsed || G.locked) return;
+  const q = G.gate.pq; if (q.t !== "mcq") return;
+  G.hintUsed = true; G.score -= HINT_COST; updateHud();
+  const wrong = shuffle(q.opts.map((_, i) => i).filter(i => i !== q.a)).slice(0, 2);
+  const btns = document.querySelectorAll("#q-opts .opt"); wrong.forEach(i => btns[i].classList.add("gone"));
+  $("#q-hint").disabled = true;
+}
+
+/* ----- نهاية المرحلة ----- */
+function starsFor(win) { return !win ? 0 : G.hearts >= 4 ? 3 : G.hearts >= 2 ? 2 : 1; }
+function finishLevel(win) {
+  if (G.over) return; G.over = true; G.active = false;
+  const pl = G.prof.players[G.pi], secs = Math.round((Date.now() - G.t0) / 1000);
+  const bonusDone = win ? 100 : 0, bonusHearts = win ? 30 * G.hearts : 0;
+  const total = win ? Math.max(0, G.score) + bonusDone + bonusHearts : 0;
+  const stars = starsFor(win), prevBest = pl.levelScores[G.level] || 0;
+  const r = { win, total, stars, secs, hearts: G.hearts, acc: G.answered ? Math.round(100 * G.correct / G.answered) : 0, gems: G.parts.gems, qpts: G.parts.q, bonusDone, bonusHearts, prevBest, name: pl.name, pi: G.pi };
+  if (win) { sfx.win(); } else sfx.lose();
+  if (!pl.levelCorrect) pl.levelCorrect = Array(NLEVELS).fill(0);
+  if (win && total > prevBest) { pl.levelScores[G.level] = total; pl.levelCorrect[G.level] = G.correct; }
+  if (win) pl.stars[G.level] = Math.max(pl.stars[G.level] || 0, stars);
+  r.newBest = win && total > prevBest;
+  if (G.prof.mode === "solo") {
+    if (win) { if (G.level === G.prof.unlocked && G.level < NLEVELS - 1) G.prof.unlocked++; if (!G.prof.done.includes(G.level)) G.prof.done.push(G.level); }
+    saveProf();
+    Board.save(mkRecord(pl, pl.levelScores, pl.levelCorrect));
+    showResultSolo(r);
+  } else {
+    G.round.res.push(r); saveProf();
+    showResultTrioTurn(r);
+  }
+}
+function starsEl(n) { const d = h("div", { class: "bigstars", "aria-label": n + " من 3 نجوم" }); for (let s = 1; s <= 3; s++) d.append(h("i", { text: "★", style: s <= n ? "color:#ffb703" : "" })); return d; }
+function rowsEl(r) {
+  const rows = h("div", { class: "rows" });
+  const add = (a, b, cls) => rows.append(h("div", { class: cls || "" }, h("span", { text: a }), h("b", { text: String(b) })));
+  add("نقاط الأسئلة", r.qpts); add("الجواهر", r.gems);
+  if (r.win) { add("مكافأة إنهاء المرحلة", "+" + r.bonusDone); add("مكافأة المحاولات المتبقية", "+" + r.bonusHearts); }
+  add("الدقة", r.acc + "٪"); add("الزمن", Math.floor(r.secs / 60) + ":" + String(r.secs % 60).padStart(2, "0"));
+  add("نتيجة المرحلة", r.win ? r.total : 0, "tot");
+  return rows;
+}
+function showResultSolo(r) {
+  const pl = G.prof.players[0], box = $("#res-box"); box.textContent = "";
+  const totalNow = sum(pl.levelScores), last = G.level === NLEVELS - 1 && r.win;
+  box.append(h("div", { style: "text-align:center" }, avEl(pl.a, pl.g, 84, PCOL[0])), h("h2", { style: "text-align:center", text: r.win ? (r.stars === 3 ? "ممتاز! 3 نجوم" : "عاش! عدّيت المرحلة " + (G.level + 1)) : "المرحلة لسه ما خلصتش، جرّب تاني!" }), starsEl(r.stars), rowsEl(r));
+  if (r.newBest) box.append(h("p", { class: "muted", style: "text-align:center;margin:0", text: r.prevBest ? `رقم قياسي جديد (السابق ${r.prevBest})` : "أول نتيجة لك في هذه المرحلة" }));
+  const t = challengeTarget();
+  const cmp = t && t.rec.levelScores ? (() => {
+    const gh = sum(t.rec.levelScores.slice(0, G.level + 1)), me = sum(pl.levelScores.slice(0, G.level + 1)), d = me - gh;
+    return h("div", { class: "challenge", style: "margin:0" }, h("div", { class: "big mono", text: (d >= 0 ? "+" : "−") + Math.abs(d) }),
+      h("div", { text: d >= 0 ? `أنت متقدم على ${t.rec.name} بعد هذه المرحلة.` : `ما زلت خلف ${t.rec.name}. العب المرحلة مرة أخرى لتحسين نتيجتك.` }));
+  })() : null;
+  cmp && box.append(cmp);
+  box.append(h("div", { class: "rows" }, h("div", { class: "tot" }, h("span", { text: "مجموعك" }), h("b", { text: String(totalNow) }))));
+  const acts = h("div", { class: "acts" });
+  if (last) acts.append(h("button", { class: "btn primary", text: "النتيجة النهائية", onclick: showFinal }));
+  else if (r.win) acts.append(h("button", { class: "btn primary", text: "المرحلة التالية", onclick: () => beginLevel(G.level + 1) }));
+  acts.append(h("button", { class: "btn " + (r.win ? "ghost" : "primary"), text: "إعادة المرحلة", onclick: () => beginLevel(G.level) }),
+    h("button", { class: "btn ghost", text: "الخريطة", onclick: openMap }));
+  box.append(acts); show("result");
+}
+function showResultTrioTurn(r) {
+  const box = $("#res-box"); box.textContent = ""; const n = G.prof.players.length;
+  const tp = G.prof.players[r.pi];
+  box.append(h("div", { style: "text-align:center" }, avEl(tp.a, tp.g, 84, PCOL[r.pi])), h("h2", { style: "text-align:center" }, r.name), starsEl(r.stars), rowsEl(r));
+  const next = r.pi + 1 < n;
+  box.append(h("div", { class: "acts" }, h("button", { class: "btn primary", text: next ? "دور " + G.prof.players[r.pi + 1].name : "عرض الترتيب", onclick: () => next ? passTo(r.pi + 1) : showStandings() })));
+  show("result");
+}
+function showStandings() {
+  const res = G.round.res.slice().sort((a, b) => b.total - a.total), anyWin = res.some(x => x.win), p = G.prof;
+  if (anyWin) { if (G.level === p.unlocked && G.level < NLEVELS - 1) p.unlocked++; if (!p.done.includes(G.level)) p.done.push(G.level); saveProf(); }
+  const box = $("#res-box"); box.textContent = "";
+  box.append(h("h2", { style: "text-align:center", text: "ترتيب المرحلة " + (G.level + 1) }));
+  const tb = h("table", { class: "lb" }, h("thead", {}, h("tr", {}, h("th", { text: "#" }), h("th", { text: "اللاعب" }), h("th", { text: "النجوم" }), h("th", { style: "text-align:end", text: "النقاط" }))));
+  const body = h("tbody");
+  res.forEach((x, i) => body.append(h("tr", {}, h("td", { class: "rk" }, h("span", { class: "rank" + (i < 3 ? " r" + (i + 1) : ""), text: String(i + 1) })), h("td", {}, h("div", { class: "nm" }, avEl(G.prof.players[x.pi].a, G.prof.players[x.pi].g), h("span", { text: x.name }))), h("td", { class: "stars", text: x.win ? "★".repeat(x.stars) : "—" }), h("td", { class: "num", text: String(x.win ? x.total : 0) }))));
+  tb.append(body); box.append(tb);
+  const tot = h("div", { class: "rows" });
+  p.players.map(x => ({ n: x.name, a: x.a, g: x.g, t: sum(x.levelScores) })).sort((a, b) => b.t - a.t).forEach(x => tot.append(h("div", {}, h("span", { text: "المجموع · " + x.n }), h("b", { text: String(x.t) }))));
+  box.append(tot);
+  const last = G.level === NLEVELS - 1 && anyWin, acts = h("div", { class: "acts" });
+  if (last) acts.append(h("button", { class: "btn primary", text: "النتيجة النهائية", onclick: showFinal }));
+  else if (anyWin) acts.append(h("button", { class: "btn primary", text: "المرحلة التالية", onclick: () => beginLevel(G.level + 1) }));
+  acts.append(h("button", { class: "btn " + (anyWin ? "ghost" : "primary"), text: "إعادة المرحلة", onclick: () => beginLevel(G.level) }), h("button", { class: "btn ghost", text: "الخريطة", onclick: openMap }));
+  box.append(acts); show("result");
+}
+function showFinal() {
+  const p = G.prof, box = $("#res-box"); box.textContent = "";
+  const rank = p.players.map(x => ({ n: x.name, a: x.a, g: x.g, t: sum(x.levelScores), s: sum(x.stars) })).sort((a, b) => b.t - a.t);
+  box.append(h("h2", { style: "text-align:center", text: p.mode === "solo" ? "بطل! خلّصت كل المراحل" : "انتهت الرحلة!" }));
+  box.append(h("div", { class: "bigstars", style: "font-size:30px", text: rank[0].s + " / " + NLEVELS * 3 + " ★" }));
+  const rows = h("div", { class: "rows" });
+  rank.forEach((x, i) => rows.append(h("div", { class: i === 0 ? "tot" : "" }, h("span", { class: "nm" }, avEl(x.a, x.g), i === 0 && p.mode === "trio" ? h("span", { class: "crown", text: "♛" }) : "", x.n), h("b", { text: String(x.t) }))));
+  box.append(rows);
+  const t = p.mode === "solo" ? challengeTarget() : null;
+  if (t) { const d = rank[0].t - t.rec.total; box.append(h("p", { class: "muted", style: "text-align:center;margin:0", text: d >= 0 ? `تفوقت على ${t.rec.name} بفارق ${d} نقطة.` : `${t.rec.name} ما زال متقدمًا بفارق ${-d} نقطة.` })); }
+  const txt = `متاهة المعرفة (ICT الصف الرابع): ${rank.map(x => x.n + " " + x.t + " نقطة").join(" · ")}`;
+  box.append(h("div", { class: "acts" },
+    h("button", { class: "btn primary", text: "نسخ نتيجتي", onclick: () => { try { navigator.clipboard.writeText(txt).then(() => toast("تم النسخ"), () => toast(txt)); } catch (e) { toast(txt); } } }),
+    h("button", { class: "btn ghost", text: "الخريطة", onclick: openMap })));
+  show("result");
+}
+
+/* ----- أحداث ----- */
+$("#m-solo").onclick = () => setMode("solo");
+$("#m-trio").onclick = () => setMode("trio");
+$("#btn-start").onclick = startGame;
+$("#map-home").onclick = () => { show("home"); renderBoard(); };
+$("#btn-sound").onclick = () => { muted = !muted; LS.set("k4.mute", muted); paintSound(); };
+$("#q-next").onclick = closeQ;
+$("#q-hint").onclick = useHint;
+$("#btn-quit").onclick = () => {
+  if (!G.active || G.modal) return;
+  showMsg("عايز تخرج من المرحلة؟", "هتخسر تقدمك في المحاولة دي.", [{ text: "متابعة اللعب", cls: "primary" }, { text: "خروج", cls: "ghost", fn: () => { G.active = false; G.over = true; openMap(); } }], false);
+};
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  if (G.modal) {
+    const q = G.gate && G.gate.pq; if (!q) return;
+    if (G.locked) { if (k === "Enter" || k === " ") { e.preventDefault(); closeQ(); } return; }
+    let i = -1;
+    if (q.t === "mcq") { i = "1234".indexOf(k); if (i < 0) i = "abcd".indexOf(k.toLowerCase()); if (i >= q.opts.length) i = -1; }
+    else { const l = k.toLowerCase(); if (l === "t" || k === "1") i = 0; else if (l === "f" || k === "2") i = 1; }
+    if (i >= 0) { e.preventDefault(); answer(i); }
+    return;
+  }
+  if (G.screen !== "play" || G.msg) return;
+  const map = { ArrowUp: "u", ArrowDown: "d", ArrowLeft: "l", ArrowRight: "r", w: "u", s: "d", a: "l", d: "r", W: "u", S: "d", A: "l", D: "r" };
+  if (map[k]) { e.preventDefault(); tryMove(map[k]); }
+});
+document.querySelectorAll(".dpad button").forEach(b => {
+  let iv = 0; const stop = () => { clearInterval(iv); iv = 0; };
+  b.addEventListener("pointerdown", e => { e.preventDefault(); tryMove(b.dataset.d); stop(); iv = setInterval(() => tryMove(b.dataset.d), 130); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stop));
+});
+{
+  let sx = 0, sy = 0; cv.style.touchAction = "none";
+  cv.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; });
+  cv.addEventListener("pointerup", e => {
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    tryMove(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "r" : "l") : (dy > 0 ? "d" : "u"));
+  });
+}
+window.addEventListener("resize", () => { if (G.screen === "play") layoutCanvas(); if (G.screen === "map") renderMapUnits(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && G.modal && !G.locked) { /* الوقت يستمر */ } });
+
+/* ----- تشغيل ----- */
+$("#f-count").textContent = BANK.reduce((a, l) => a + l.q.length, 0);
+{ const z = $("#zoo"); ANIMALS.forEach((A, i) => z.append(avEl(A.k, i % 2 ? "m" : "f"))); }
+paintSound(); renderNames(); renderBoard(); Board.init();
+
+</script>
+</body></html>
